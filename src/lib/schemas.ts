@@ -165,6 +165,25 @@ export function faqSchema(faqs: Array<{ question: string; answer: string }>) {
   };
 }
 
+// ─── ItemList (index pages that link out to a set of child pages) ───────────
+export function itemListSchema(opts: {
+  name: string;
+  items: Array<{ name: string; url: string }>;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: opts.name,
+    numberOfItems: opts.items.length,
+    itemListElement: opts.items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: absoluteUrl(item.url),
+    })),
+  };
+}
+
 // ─── Service (per solution/billboard slug) ──────────────────────────────────
 export function serviceSchema(opts: {
   name: string;

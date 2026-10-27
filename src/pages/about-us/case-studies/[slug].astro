@@ -8,6 +8,7 @@ import MapSection from "~/components/sections/MapSection.astro";
 import FAQs from "~/components/sections/FAQs.astro";
 import { getCaseStudy } from "~/lib/case-studies";
 import type { CaseStudy } from "~/lib/case-studies";
+import { faqSchema } from "~/lib/schemas";
 
 const basePath = "/about-us/case-studies";
 
@@ -60,16 +61,12 @@ const metadata = {
     cs.results_summary ||
     `Case study: ${cs.title}.`,
   image: cs.hero_image_url || cs.thumbnail_url || undefined,
-  // These studies come from the shared NTV360 feed and appear on every franchise
-  // site that uses it, so they stay on the page for visitors but are kept out of
-  // search results (no duplicate content across domains). The list page stays indexable.
-  noindex: true,
 };
 
 // Building glyph reused for the logo placeholder + as an SVG below.
 ---
 
-<PageLayout metadata={metadata} showGlobalCTA={true}>
+<PageLayout metadata={metadata} showGlobalCTA={true} extraSchemas={[faqSchema(caseStudyFaqs)].filter(Boolean)}>
   <article class="py-12 md:py-20 bg-neutral">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Back link -->
