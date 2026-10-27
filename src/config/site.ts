@@ -49,7 +49,7 @@ const defaults = {
     defaultDescription:
       "Full-service local marketing agency offering indoor digital billboards, website design, SEO, PPC, and social media management.",
     keywords: "digital marketing, indoor billboards, website design, SEO, PPC",
-    siteUrl: "https://sunscreendigital.com",
+    siteUrl: "https://www.sunscreendigital.com",
     ogImage: "/logo/sunscreen-digital-logo.avif",
     twitterHandle: "",
   },

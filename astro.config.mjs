@@ -50,6 +50,8 @@ export default defineConfig({
     icon(),
     sitemap({
       filter: (page) => !page.includes("/privacy") && !page.includes("/terms"),
+      // case study detail pages are server-rendered; their sitemap is built live
+      customSitemaps: [`${SITE_URL}/sitemap-case-studies.xml`],
       // canonical URLs have no trailing slash (see BaseLayout), so list the same form
       serialize: (item) => ({
         ...item,
