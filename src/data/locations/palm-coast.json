@@ -1,0 +1,150 @@
+{
+  "navOrder": 4,
+  "title": "Palm Coast, FL Digital Marketing | Website Design, PPC & Social Media",
+  "city": "Palm Coast",
+  "description": "Palm Coast and Flagler County digital marketing: fast websites, Google Business Profile, PPC, social media and local advertising that brings in customers. Free consultation.",
+  "keywords": "digital marketing Palm Coast FL, Palm Coast marketing agency, website design Palm Coast, Flagler County marketing, Palm Coast PPC, Palm Coast social media management, local SEO Palm Coast",
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "badge": "Premium Marketing Solutions",
+        "title": "Local Advertising and Digital Marketing Pros in Palm Coast, FL",
+        "subtitle": "Helping Palm Coast Businesses Get Noticed, On Screens and Online",
+        "buttonText": "Contact Our Advertising Experts",
+        "buttonHref": "/contact-us",
+        "image": "/images/palm-coast.avif",
+        "imageAlt": "Waves on the shore at Palm Coast, Florida"
+      }
+    },
+    {
+      "discriminant": "content",
+      "value": {
+        "title": "Grow Your Business in Palm Coast",
+        "description": "Palm Coast keeps growing, with new neighbors and new businesses along Palm Coast Parkway and the Intracoastal Waterway. More residents means more people searching local, and more competition.<br><br>We help Palm Coast and Flagler County businesses stand out with a fast <a href='/solutions/foundational/website-design' class='content-link'>website design</a>, <a href='/solutions/foundational/google-business-profile' class='content-link'>Google Business Profile optimization</a>, <a href='/solutions/lead-gen/pay-per-click' class='content-link'>pay-per-click advertising</a> and <a href='/solutions/lead-gen/social-media-advertising' class='content-link'>social media advertising</a>.",
+        "image": "/images/palm-coast-2.avif",
+        "imageAlt": "Aerial view of a beachfront resort in Palm Coast, Florida",
+        "imagePosition": "right",
+        "buttonText": "Get Started",
+        "buttonHref": "/contact-us",
+        "badge": "Flagler County's Growth Market",
+        "imageBadge": {
+          "title": "Palm Coast, FL",
+          "subtitle": "Flagler County"
+        },
+        "imageFit": "match"
+      }
+    },
+    {
+      "discriminant": "features",
+      "value": {
+        "badge": "Why Choose Us",
+        "title": "Digital Marketing Experts Serving Palm Coast",
+        "columns": 4,
+        "features": [
+          {
+            "icon": "target",
+            "title": "Increased Foot Traffic",
+            "description": "Drive more visitors to your storefronts through indoor digital signage."
+          },
+          {
+            "icon": "megaphone",
+            "title": "Higher Brand Visibility",
+            "description": "Get seen in high-traffic venues and across digital platforms."
+          },
+          {
+            "icon": "share",
+            "title": "Improved Online Presence",
+            "description": "Strengthen your digital footprint with professionally managed social media."
+          },
+          {
+            "icon": "dollar",
+            "title": "More Qualified Leads",
+            "description": "Attract high-intent customers with targeted PPC campaigns."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "valueCards",
+      "value": {
+        "badge": "Our Process",
+        "title": "How We Work With Palm Coast Businesses",
+        "variant": "cards",
+        "cards": [
+          {
+            "icon": "message",
+            "title": "Step 1: Discovery Call",
+            "description": "We start with a free consultation to understand your business.",
+            "image": "/images/discovery-call.avif"
+          },
+          {
+            "icon": "palette",
+            "title": "Step 2: Custom Strategy",
+            "description": "We create a tailored marketing plan for your business.",
+            "image": "/images/custom-strategy.avif"
+          },
+          {
+            "icon": "rocket",
+            "title": "Step 3: Execution & Launch",
+            "description": "Our team handles all the work, from design to launch.",
+            "image": "/images/campaign-launch.avif"
+          },
+          {
+            "icon": "trending",
+            "title": "Step 4: Ongoing Optimization",
+            "description": "We monitor performance and continuously improve results.",
+            "image": "/images/tracking.avif"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "faq",
+      "value": {
+        "badge": "FAQs",
+        "title": "Common Questions About Our Services",
+        "faqs": [
+          {
+            "question": "Do you only work with businesses in Palm Coast?",
+            "answer": "While we specialize in serving Palm Coast businesses, we work with clients throughout Northeast Florida."
+          },
+          {
+            "question": "What types of businesses do you work with?",
+            "answer": "We work with businesses of all sizes and industries, from local shops to professional services."
+          },
+          {
+            "question": "How much do your services cost?",
+            "answer": "Every business has different needs. Contact us for a free consultation and personalized quote."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "locations",
+      "value": {
+        "badge": "Service Areas",
+        "title": "Serving Palm Coast and Surrounding Areas",
+        "variant": "overlay",
+        "locations": []
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "variant": "banner",
+        "title": "Ready to reach Palm Coast customers?",
+        "description": "Contact us today for a free consultation about Palm Coast advertising opportunities.",
+        "buttonText": "Get Free Quote",
+        "buttonHref": "/contact-us",
+        "image": "/images/palm-coast.avif",
+        "imageAlt": "Waves on the shore at Palm Coast, Florida"
+      }
+    }
+  ],
+  "metadata": {
+    "title": "Digital Marketing in Palm Coast, FL | {business}",
+    "description": "Palm Coast and Flagler County digital marketing: fast websites, Google Business Profile, PPC, social media and local advertising. Free consultation.",
+    "keywords": "digital marketing Palm Coast FL, Palm Coast marketing agency, website design Palm Coast, Flagler County marketing, Palm Coast PPC, Palm Coast social media management, local SEO Palm Coast"
+  }
+}

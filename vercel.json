@@ -1,0 +1,158 @@
+{
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(images|logo|videos)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon.ico|favicon.png|apple-touch-icon.png|og-default.jpg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".+\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/screen-advertising",
+      "destination": "/indoor-billboards/screen-advertising",
+      "permanent": true
+    },
+    {
+      "source": "/screen-advertising/",
+      "destination": "/indoor-billboards/screen-advertising",
+      "permanent": true
+    },
+    {
+      "source": "/venue-partner",
+      "destination": "/indoor-billboards/become-a-venue-partner",
+      "permanent": true
+    },
+    {
+      "source": "/venue-partner/",
+      "destination": "/indoor-billboards/become-a-venue-partner",
+      "permanent": true
+    },
+    {
+      "source": "/google-business-profile",
+      "destination": "/solutions/foundational/google-business-profile",
+      "permanent": true
+    },
+    {
+      "source": "/google-business-profile/",
+      "destination": "/solutions/foundational/google-business-profile",
+      "permanent": true
+    },
+    {
+      "source": "/geofencing",
+      "destination": "/solutions/branding-awareness/display-geofencing",
+      "permanent": true
+    },
+    {
+      "source": "/geofencing/",
+      "destination": "/solutions/branding-awareness/display-geofencing",
+      "permanent": true
+    },
+    {
+      "source": "/streaming-audio",
+      "destination": "/solutions/branding-awareness/streaming-audio",
+      "permanent": true
+    },
+    {
+      "source": "/streaming-audio/",
+      "destination": "/solutions/branding-awareness/streaming-audio",
+      "permanent": true
+    },
+    {
+      "source": "/connected-tv-ott-ads",
+      "destination": "/solutions/branding-awareness/connected-tv",
+      "permanent": true
+    },
+    {
+      "source": "/connected-tv-ott-ads/",
+      "destination": "/solutions/branding-awareness/connected-tv",
+      "permanent": true
+    },
+    {
+      "source": "/pay-per-click-ppc",
+      "destination": "/solutions/lead-gen/pay-per-click",
+      "permanent": true
+    },
+    {
+      "source": "/pay-per-click-ppc/",
+      "destination": "/solutions/lead-gen/pay-per-click",
+      "permanent": true
+    },
+    {
+      "source": "/design",
+      "destination": "/solutions/foundational/design-services",
+      "permanent": true
+    },
+    {
+      "source": "/design/",
+      "destination": "/solutions/foundational/design-services",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-management",
+      "destination": "/solutions/foundational/social-media-management",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-management/",
+      "destination": "/solutions/foundational/social-media-management",
+      "permanent": true
+    },
+    {
+      "source": "/website-design",
+      "destination": "/solutions/foundational/website-design",
+      "permanent": true
+    },
+    {
+      "source": "/website-design/",
+      "destination": "/solutions/foundational/website-design",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-ads",
+      "destination": "/solutions/lead-gen/social-media-advertising",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-ads/",
+      "destination": "/solutions/lead-gen/social-media-advertising",
+      "permanent": true
+    }
+  ]
+}

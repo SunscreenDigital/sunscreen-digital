@@ -1,0 +1,198 @@
+---
+import Button from "../ui/Button.astro";
+import GalleryGrid from "../ui/GalleryGrid.astro";
+import ImageBadge from "../ui/ImageBadge.astro";
+import { imgDims, imgSrcSet } from "~/lib/imageSize";
+
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  imageAlt?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  eyebrow?: string;
+  background?: "white" | "primary" | "primary-dark" | "light" | "gray";
+  imagePosition?: "left" | "right";
+  imageFit?: "cover" | "contain" | "match";
+  gallery?: { image: string; alt?: string; position?: string; label?: string }[];
+  imageObjectPosition?: string;
+  imageBadge?: { title: string; subtitle?: string };
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  ctaText,
+  ctaLink,
+  eyebrow,
+  background = "white",
+  imagePosition = "left",
+  imageFit = "cover",
+  gallery = [],
+  imageObjectPosition,
+  imageBadge,
+} = Astro.props;
+
+const dims = await imgDims(image);
+const srcset = await imgSrcSet(image);
+const isDarkSection = background === "primary" || background === "primary-dark";
+
+const bgClasses = {
+  white: "bg-white",
+  light: "bg-neutral",
+  gray: "bg-gray-50",
+  primary: "bg-gradient-to-br from-primary via-primary to-primary-dark",
+  "primary-dark": "bg-gradient-to-br from-primary via-primary to-primary-dark",
+};
+
+const textColorClasses = {
+  white: "text-primary",
+  light: "text-primary",
+  gray: "text-primary",
+  primary: "text-white",
+  "primary-dark": "text-white",
+};
+
+const descriptionColorClasses = {
+  white: "text-primary-dark",
+  light: "text-primary-dark",
+  gray: "text-primary-dark",
+  primary: "text-neutral",
+  "primary-dark": "text-neutral",
+};
+---
+
+<section class={`py-16 md:py-24 ${bgClasses[background]} relative overflow-hidden fade-in-section`}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      class={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 ${imageFit === "match" ? "items-stretch" : "items-start"}`}
+    >
+      <!-- Content Column -->
+      <div class={imagePosition === "left" ? "lg:order-2" : "lg:order-1"}>
+        <div class="space-y-6">
+          {
+            eyebrow && (
+              <div
+                class={`inline-flex items-center gap-2 px-4 py-2 rounded-full ${background === "white" || background === "light" || background === "gray" ? "bg-primary/5 border border-primary-light/30" : "bg-white/10 border border-white/20"}`}
+              >
+                <span
+                  class={`w-2 h-2 rounded-full bg-primary-light`}
+                />
+                <span
+                  class={`section-eyebrow ${background === "white" || background === "light" || background === "gray" ? "text-primary" : "text-white"}`}
+                >
+                  {eyebrow}
+                </span>
+              </div>
+            )
+          }
+
+          <h2 class={`section-title ${textColorClasses[background]}`}>
+            {title}
+          </h2>
+
+          <!-- Accent line -->
+          <div
+            class={`w-20 h-1 bg-primary-light`}
+          >
+          </div>
+
+          <div
+            class={`section-description ${descriptionColorClasses[background]}`}
+            set:html={description}
+          />
+
+          {
+            ctaText && ctaLink && (
+              <div class="pt-4">
+                <Button
+                  href={ctaLink}
+                  variant={
+                    background === "white" || background === "light" || background === "gray"
+                      ? "primary"
+                      : "secondary"
+                  }
+                  size="lg"
+                >
+                  {ctaText}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                </Button>
+              </div>
+            )
+          }
+        </div>
+      </div>
+
+      <!-- Image Column -->
+      <div class={`${imagePosition === "left" ? "lg:order-1" : "lg:order-2"} image-sticky-wrapper ${imageFit === "match" ? "image-match" : ""}`}>
+        <div class={`relative group ${imageFit === "match" ? "lg:h-full" : ""}`}>
+          <!-- Background shape -->
+          <div
+            class={`absolute inset-0 rounded-3xl transform rotate-3 transition-transform duration-500 group-hover:rotate-6 ${background === "white" || background === "light" || background === "gray" ? "bg-gradient-to-br from-primary-light/60 to-secondary/30" : "bg-white/20"}`}
+          >
+          </div>
+
+          {/* Image container */}
+          <div
+            class={`relative rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.22)] transform transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_12px_30px_rgba(0,0,0,0.28)] ${imageFit === "match" ? "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[300px]" : ""} ${isDarkSection ? "bg-[color-mix(in_srgb,var(--color-primary-light)_14%,white)]" : "bg-primary-dark"}`}
+          >
+            <img
+              src={image}
+              alt={imageAlt || title}
+              srcset={srcset}
+              sizes={srcset ? "(min-width: 1024px) 560px, 100vw" : undefined}
+              width={dims?.width}
+              height={dims?.height}
+              class={imageFit === "contain" ? "w-full h-auto max-h-[420px] object-contain p-8 md:p-12 bg-white" : imageFit === "match" ? "absolute inset-0 h-full w-full object-cover" : "w-full h-auto max-h-[800px] object-cover"}
+              style={imageObjectPosition ? `object-position: ${imageObjectPosition}` : undefined}
+              loading="lazy"
+            />
+
+            {
+              imageBadge && (
+                <ImageBadge title={imageBadge.title} subtitle={imageBadge.subtitle} />
+              )
+            }
+
+            <!-- Corner accent -->
+            <div
+              class="absolute top-0 right-0 w-64 h-64 bg-[radial-gradient(circle_at_100%_0%,color-mix(in_srgb,var(--color-primary-light)_55%,transparent),transparent_70%)] pointer-events-none"
+            >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <GalleryGrid photos={gallery} class="mt-16" />
+  </div>
+</section>
+
+<style>
+  @media (min-width: 1024px) {
+    .image-match {
+      position: relative !important;
+      align-self: stretch !important;
+      top: auto !important;
+    }
+    .image-sticky-wrapper {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+  }
+</style>

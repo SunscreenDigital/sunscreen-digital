@@ -1,0 +1,238 @@
+{
+  "business": {
+    "name": "Sunscreen Digital",
+    "fullName": "Sunscreen Digital",
+    "tagline": "Digital Marketing That Helps Local Businesses Shine",
+    "intro": "Sunscreen Digital is a marketing company based in St. Augustine, Florida, offering tailored digital marketing and advertising solutions.",
+    "description": "We are a marketing company based in St. Augustine, Florida, offering tailored digital marketing and advertising solutions."
+  },
+  "location": {
+    "city": "St. Augustine",
+    "state": "FL",
+    "stateFull": "Florida",
+    "address": "701 Market St Ste 111 Office E, St. Augustine, FL 32095",
+    "fullAddress": "701 Market St Ste 111 Office E, St. Augustine, Florida 32095",
+    "displayFullAddress": "701 Market St Ste 111, St. Augustine, Florida 32095",
+    "latitude": 30.0252064,
+    "longitude": -81.3873481,
+    "mapUrl": "https://maps.app.goo.gl/VtwUn9DMAaGhDGQq5",
+    "timeZone": "America/New_York"
+  },
+  "hours": [
+    {
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "17:00"
+    }
+  ],
+  "contact": {
+    "email": "brian@sunscreendigital.com",
+    "phone": "9043737234",
+    "phoneFormatted": "(904) 373-7234"
+  },
+  "colors": {
+    "primary": "#003048",
+    "secondary": "#00d8f0",
+    "tertiary": "#ffc000",
+    "quaternary": "#ffffff"
+  },
+  "logo": {
+    "src": "/logo/sunscreen-digital-logo.avif",
+    "whiteSrc": "/logo/sunscreen-digital-logo.avif",
+    "emailSrc": "/logo/sunscreen-digital-logo-email.png",
+    "alt": "Sunscreen Digital logo"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=61566913773859&mibextid=LQQJ4d",
+    "instagram": "https://www.instagram.com/sunscreendigital/",
+    "linkedin": "https://www.linkedin.com/company/sunscreendigital/about/",
+    "youtube": "",
+    "twitter": ""
+  },
+  "seo": {
+    "siteName": "Sunscreen Digital",
+    "defaultTitle": "Sunscreen Digital | Digital Marketing in St. Augustine, FL",
+    "defaultDescription": "Family-owned digital marketing and advertising agency in St. Augustine, Florida, serving St. Augustine, Jacksonville, Palm Coast and Daytona.",
+    "keywords": "digital marketing St. Augustine, advertising agency St. Augustine FL, website design, PPC, social media management",
+    "siteUrl": "https://sunscreendigital.com",
+    "ogImage": "/og-default.jpg",
+    "twitterHandle": ""
+  },
+  "emailRouter": {
+    "url": "https://email-router-lake.vercel.app",
+    "siteId": "sunscreen-digital",
+    "turnstileSiteKey": "0x4AAAAAADKhJyfnNE7mGUQF"
+  },
+  "analytics": {
+    "googleAnalyticsId": ""
+  },
+  "integrations": {
+    "googleMapsEmbedUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
+    "mapLocations": [
+      {
+        "name": "Sargeant Service Center",
+        "address": "3550 US-1, St. Augustine, FL 32086"
+      },
+      {
+        "name": "Farmhand KCHN and Coffee St Augustine",
+        "address": "1280 N Ponce De Leon Blvd, St. Augustine, FL 32084"
+      },
+      {
+        "name": "Ned's Southside Kitchen",
+        "address": "2450 US-1, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "La Amapola Cafe",
+        "address": "4010 US-1 #103, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "Donovan's Irish Pub",
+        "address": "7440 US-1, Saint Augustine, FL 32095"
+      },
+      {
+        "name": "The Press",
+        "address": "525 FL-16 #101, Saint Augustine, FL 32084"
+      },
+      {
+        "name": "Funkadelic Food Shack",
+        "address": "4225 A1A S, Saint Augustine, FL 32080"
+      },
+      {
+        "name": "Fat Cats Groom House",
+        "address": "2730 US-1 STE K, Saint Augustine, FL"
+      },
+      {
+        "name": "Waves Salon & Spa",
+        "address": "71 S Dixie Hwy #8, Saint Augustine, FL 32084"
+      },
+      {
+        "name": "The JW Salon",
+        "address": "84 Theatre Dr #600, St. Augustine, FL 32086"
+      },
+      {
+        "name": "Palencia Nail & Spa",
+        "address": "159 Palencia Village Dr #105, Saint Augustine, FL 32095"
+      },
+      {
+        "name": "The Nail Bar & Beautique",
+        "address": "340 Cbl Dr Suite 104, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "Good Karma Coffee Cafe",
+        "address": "650 Market St, Saint Augustine, FL 32095"
+      },
+      {
+        "name": "Mochiatsu",
+        "address": "1000-05 S Ponce De Leon Blvd, Saint Augustine, FL 32084"
+      },
+      {
+        "name": "Code Ninjas World Golf Village",
+        "address": "533 W Twincourt Trail unit 704, Saint Augustine, FL 32095"
+      },
+      {
+        "name": "Shinsei Martial Arts & Fitness Center",
+        "address": "585 International Golf Pkwy, Saint Augustine, FL 32095"
+      },
+      {
+        "name": "Sylvan Learning of St. Johns - Central",
+        "address": "585 International Golf Pkwy Suite 507, Saint Augustine, FL 32095"
+      },
+      {
+        "name": "Car Museum of St. Augustine",
+        "address": "4730 US-1, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "Ponce De Le Rollin'",
+        "address": "201 Anastasia Blvd, Saint Augustine, FL 32080"
+      },
+      {
+        "name": "Cold Cow Ice Cream",
+        "address": "938 Santa Maria Blvd, St. Augustine, FL 32086"
+      },
+      {
+        "name": "Mr Softee",
+        "address": "545 International Golf Pkwy, Saint Augustine, FL 32095"
+      },
+      {
+        "name": "Twisted Turtle Creamery",
+        "address": "425 W Town Pl suite 116, Saint Augustine, FL 32092"
+      },
+      {
+        "name": "AMP Hardcore Gym",
+        "address": "1 Willard Dr, St. Augustine, FL 32086"
+      },
+      {
+        "name": "Vital Bloom Collective Wellness Center",
+        "address": "105 Venetian Blvd E, St. Augustine, FL 32095"
+      },
+      {
+        "name": "Lighthouse Chiropractic",
+        "address": "145 Hilden Rd #123, Nocatee, FL 32081"
+      },
+      {
+        "name": "St. Augustine Humane Society",
+        "address": "1665 Old Moultrie Rd, St. Augustine, FL 32084"
+      },
+      {
+        "name": "Hillary's Chicago Pizza",
+        "address": "1974 US1, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "Leaf & Bean by Island Jim",
+        "address": "113 Anastasia Blvd, Saint Augustine, FL 32080"
+      },
+      {
+        "name": "Smooth Movers Florida",
+        "address": "5215 U.S. Rte 1, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "Tibbs Tees",
+        "address": "1635 Old Moultrie Rd, St. Augustine, FL 32084"
+      },
+      {
+        "name": "Share Space Coworking",
+        "address": "701 Market St STE 111, Saint Augustine, FL 32095"
+      },
+      {
+        "name": "Clark Appliances",
+        "address": "3670 US-1, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "Fresh Market Island",
+        "address": "1830 A1A S, Saint Augustine, FL 32080"
+      },
+      {
+        "name": "St. Augustine Paddle Sports",
+        "address": "233 FL-16 Ste A, Saint Augustine, FL 32084"
+      },
+      {
+        "name": "Big Bear Armory",
+        "address": "KK's Plaza, Saint Augustine, FL 32084"
+      },
+      {
+        "name": "904 Nutrition",
+        "address": "1972 US-1, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "Della Torre's Italian Deli",
+        "address": "180 Registry Blvd Ste 102, Saint Augustine, FL 32092"
+      },
+      {
+        "name": "Old City Subs",
+        "address": "3440 U.S. Rte 1, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "Vinces Sandwich Shop",
+        "address": "100 Southpark Blvd #108, Saint Augustine, FL 32086"
+      },
+      {
+        "name": "Wayfinder Tattoo",
+        "address": "525 FL-16 #129, St. Augustine, FL 32084"
+      },
+      {
+        "name": "Black Forge Tattoo",
+        "address": "900c Anastasia Blvd, Saint Augustine, FL 32084"
+      }
+    ]
+  }
+}

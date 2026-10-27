@@ -1,0 +1,87 @@
+---
+import { imgDims, imgSrcSet } from "~/lib/imageSize";
+/**
+ * Single photo card shared by every gallery on the site: yellow ring + glow and
+ * a slow zoom on hover (no lift). Optional place/caption label over a bottom gradient.
+ */
+interface Props {
+  image: string;
+  alt?: string;
+  label?: string;
+  /** CSS object-position, e.g. "center 25%", to keep the subject in frame. */
+  position?: string;
+  /** Aspect/sizing classes; defaults to a 4:3 card. */
+  class?: string;
+}
+
+const { image, alt = "", label, position, class: className = "aspect-[4/3]" } = Astro.props;
+const dims = await imgDims(image);
+const srcset = await imgSrcSet(image);
+---
+
+<div
+  class:list={[
+    "gallery-card group relative isolate transform-gpu overflow-hidden rounded-2xl",
+    className,
+  ]}
+>
+  <img
+    src={image}
+    alt={alt}
+    srcset={srcset}
+    sizes={srcset ? "(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw" : undefined}
+    width={dims?.width}
+    height={dims?.height}
+    class="gallery-card__img absolute inset-0 h-full w-full object-cover"
+    style={position ? `object-position: ${position}` : undefined}
+    loading="lazy"
+    decoding="async"
+  />
+  {
+    label && (
+      <>
+        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary-dark/85 to-transparent" />
+        <p class="absolute inset-x-0 bottom-0 p-4 font-bold leading-tight text-white">
+          <span class="mb-2 block h-1 w-8 rounded-full bg-primary-light" />
+          {label}
+        </p>
+      </>
+    )
+  }
+</div>
+
+<style>
+  /* No lift: the photo only zooms. Ring + glow share one box-shadow list (same
+     number of layers in both states) so they fade in together smoothly. */
+  .gallery-card {
+    --glow: var(--color-primary-light);
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--glow) 0%, transparent),
+      0 8px 20px -6px rgb(0 0 0 / 0.18),
+      0 0 0 0 color-mix(in srgb, var(--glow) 0%, transparent);
+    transition: box-shadow 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-card:hover {
+    box-shadow:
+      0 0 0 2px var(--glow),
+      0 8px 20px -6px rgb(0 0 0 / 0.18),
+      0 0 40px 2px color-mix(in srgb, var(--glow) 40%, transparent);
+  }
+
+  .gallery-card__img {
+    transform: scale(1);
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-card:hover .gallery-card__img {
+    transform: scale(1.07);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-card,
+    .gallery-card__img {
+      transition: none;
+    }
+  }
+</style>

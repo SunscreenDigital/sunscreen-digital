@@ -1,0 +1,21 @@
+---
+/** Location-pin badge laid over the bottom-left of an image card. */
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<div class="absolute bottom-4 left-4 right-4 sm:right-auto flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-lg backdrop-blur-sm">
+  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-light to-primary-lighter text-primary-dark shadow-md">
+    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+      <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+    </svg>
+  </span>
+  <span class="min-w-0">
+    <span class="block text-base font-bold leading-tight text-primary">{title}</span>
+    {subtitle && <span class="block text-sm text-primary-dark/70">{subtitle}</span>}
+  </span>
+</div>

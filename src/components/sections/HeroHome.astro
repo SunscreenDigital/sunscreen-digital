@@ -1,0 +1,439 @@
+---
+import { siteConfig } from "~/config/site";
+import { imgDims, imgSrcSet } from "~/lib/imageSize";
+
+interface GalleryImage {
+  src: string;
+  alt: string;
+  label?: string;
+  link?: string;
+  description?: string;
+}
+
+interface Props {
+  title?: string;
+  eyebrow?: string;
+  description?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  secondaryCtaText?: string;
+  secondaryCtaLink?: string;
+  image?: string;
+  galleryImages?: GalleryImage[];
+}
+
+const {
+  title,
+  eyebrow,
+  description,
+  ctaText,
+  ctaLink,
+  secondaryCtaText,
+  secondaryCtaLink,
+  image,
+  galleryImages = [],
+} = Astro.props;
+
+const bgDims = await imgDims(image);
+const bgSrcSet = await imgSrcSet(image);
+const logoDims = await imgDims(siteConfig.logo.src);
+const logoSrcSet = await imgSrcSet(siteConfig.logo.src);
+const cardDims = Object.fromEntries(
+  await Promise.all(galleryImages.map(async (g) => [g.src, await imgDims(g.src)] as const))
+);
+---
+
+<section
+  class="hero-home pb-2 lg:pb-20 relative overflow-x-clip -mt-16 sm:-mt-24 pt-28 sm:pt-40 md:min-h-0 flex flex-col justify-center"
+>
+  <!-- Background - extends behind navbar -->
+  <div class="absolute inset-x-0 top-[-64px] sm:top-[-96px] bottom-0 bg-white -z-10">
+    {
+      image && (
+        <>
+          <img
+            src={image}
+            srcset={bgSrcSet}
+            sizes={bgSrcSet ? "100vw" : undefined}
+            alt=""
+            width={bgDims?.width}
+            height={bgDims?.height}
+            fetchpriority="high"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <!-- Navy overlay keeps the text legible, then melts the photo into the brand colour of the next section -->
+          <div class="hero-home-overlay absolute inset-0" />
+        </>
+      )
+    }
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2 md:mb-4 relative">
+    <!-- Content -->
+    <div class="pb-2 sm:pb-4">
+      <div class="max-w-6xl text-center mx-auto">
+        <img
+          src={siteConfig.logo.src}
+          srcset={logoSrcSet}
+          sizes={logoSrcSet ? "(min-width: 1024px) 384px, (min-width: 768px) 320px, (min-width: 640px) 288px, 224px" : undefined}
+          alt={siteConfig.logo.alt}
+          width={logoDims?.width}
+          height={logoDims?.height}
+          fetchpriority="high"
+          decoding="async"
+          class="mx-auto mb-6 sm:mb-8 w-56 sm:w-72 md:w-80 lg:w-96 h-auto drop-shadow-[0_8px_24px_rgb(0_20_29/0.6)]"
+        />
+        {
+          eyebrow && (
+            <div class={`inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full border border-primary-light/30 ${image ? "bg-white/10 backdrop-blur-sm" : "bg-primary/5"}`}>
+              <span class="w-2 h-2 rounded-full bg-primary-light" />
+              <span class={`section-eyebrow ${image ? "text-white" : "text-primary"}`}>{eyebrow}</span>
+            </div>
+          )
+        }
+
+        {
+          title && (
+            <h1 class={`text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold tracking-tight ${image ? "!text-white [text-shadow:0_0_12px_rgb(0_20_29/0.95),0_0_28px_rgb(0_20_29/0.8),0_1px_3px_rgb(0_20_29/0.7)]" : "text-primary-dark"} mb-4 sm:mb-6 leading-[1.12] text-balance`}>
+              {title}
+            </h1>
+          )
+        }
+
+        {
+          description && (
+            <p class={`text-base sm:text-lg md:text-xl ${image ? "text-white [text-shadow:0_0_12px_rgb(0_20_29/0.95),0_0_28px_rgb(0_20_29/0.8),0_1px_3px_rgb(0_20_29/0.7)]" : "text-gray-600"} mb-4 lg:mb-10 leading-relaxed max-w-2xl mx-auto`}>
+              {description}
+            </p>
+          )
+        }
+
+        {
+          siteConfig.business.intro && (
+            <p class={`text-sm sm:text-base leading-relaxed mb-8 sm:mb-10 -mt-4 sm:-mt-6 max-w-2xl mx-auto ${image ? "text-white/85 [text-shadow:0_0_12px_rgb(0_20_29/0.95),0_0_28px_rgb(0_20_29/0.8)]" : "text-gray-600"}`}>
+              {siteConfig.business.intro}
+            </p>
+          )
+        }
+
+        {
+          (ctaText || secondaryCtaText) && (
+            <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center">
+              {ctaText && ctaLink && (
+                <a
+                  href={ctaLink}
+                  class="cta-button inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-br from-primary-light to-primary-lighter text-primary-dark glow-gold text-sm sm:text-base font-bold rounded-full leading-tight text-center"
+                >
+                  <span>{ctaText}</span>
+                  <svg
+                    class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </a>
+              )}
+              {secondaryCtaText && secondaryCtaLink && (
+                <a
+                  href={secondaryCtaLink}
+                  class="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white/50 backdrop-blur-sm text-primary text-sm sm:text-base font-bold rounded-full border-2 border-primary-light hover-gold transition-all duration-300 shadow-md hover:scale-105 hover:-translate-y-0.5 active:scale-100 active:translate-y-0"
+                >
+                  {secondaryCtaText}
+                </a>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Sliding Image Gallery -->
+  {
+    galleryImages && galleryImages.length > 0 && (
+      <div class={`hidden lg:block overflow-hidden relative py-10 -my-6 ${image ? "gallery-mask" : ""}`}>
+        {!image && <div class={`absolute left-0 top-0 bottom-0 w-12 sm:w-16 md:w-24 lg:w-32 bg-gradient-to-r from-white to-transparent z-30 pointer-events-none`} />}
+        {!image && <div class={`absolute right-0 top-0 bottom-0 w-12 sm:w-16 md:w-24 lg:w-32 bg-gradient-to-l from-white to-transparent z-30 pointer-events-none`} />}
+        <div class="gallery-track">
+          <div class="gallery-slide">
+            {galleryImages.map((img) => (
+              <div class="gallery-item">
+                {img.link ? (
+                  <a
+                    href={img.link}
+                    class="block relative h-48 sm:h-56 md:h-64 rounded-2xl overflow-hidden group ring-1 ring-white/10 hover:ring-white/30 shadow-lg shadow-black/30 transition-[transform,--tw-ring-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      width={cardDims[img.src]?.width}
+                      height={cardDims[img.src]?.height}
+                      class="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div class="absolute inset-0 z-10 bg-gradient-to-t from-primary-dark/80 via-primary-dark/25 to-transparent" />
+                    <div class="absolute inset-0 z-10 bg-gradient-to-t from-black/85 via-black/60 to-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+                    <div class="absolute inset-0 z-20 flex flex-col justify-end p-4 text-white">
+                      {img.label && (
+                        <p class="text-base md:text-lg font-bold transition-[margin] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:mb-2">
+                          {img.label}
+                        </p>
+                      )}
+                      {img.description && (
+                        <div class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"><div class="overflow-hidden min-h-0">
+                          <p class="text-xs md:text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] translate-y-2 group-hover:translate-y-0 pt-1">
+                            {img.description}
+                          </p></div>
+                        </div>
+                      )}
+                    </div>
+                  </a>
+                ) : (
+                  <div class="relative h-48 sm:h-56 md:h-64 rounded-2xl overflow-hidden group shadow-lg">
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      width={cardDims[img.src]?.width}
+                      height={cardDims[img.src]?.height}
+                      class="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div class="absolute inset-0 z-10 bg-gradient-to-t from-primary-dark/80 via-primary-dark/25 to-transparent" />
+                    <div class="absolute inset-0 z-20 flex flex-col justify-end p-4 text-white">
+                      {img.label && (
+                        <p class="text-base md:text-lg font-bold">
+                          {img.label}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          <div class="gallery-slide" aria-hidden="true">
+            {galleryImages.map((img) => (
+              <div class="gallery-item">
+                {img.link ? (
+                  <a
+                    href={img.link}
+                    class="block relative h-48 sm:h-56 md:h-64 rounded-2xl overflow-hidden group ring-1 ring-white/10 hover:ring-white/30 shadow-lg shadow-black/30 transition-[transform,--tw-ring-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      width={cardDims[img.src]?.width}
+                      height={cardDims[img.src]?.height}
+                      class="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div class="absolute inset-0 z-10 bg-gradient-to-t from-primary-dark/80 via-primary-dark/25 to-transparent" />
+                    <div class="absolute inset-0 z-10 bg-gradient-to-t from-black/85 via-black/60 to-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+                    <div class="absolute inset-0 z-20 flex flex-col justify-end p-4 text-white">
+                      {img.label && (
+                        <p class="text-base md:text-lg font-bold transition-[margin] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:mb-2">
+                          {img.label}
+                        </p>
+                      )}
+                      {img.description && (
+                        <div class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"><div class="overflow-hidden min-h-0">
+                          <p class="text-xs md:text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] translate-y-2 group-hover:translate-y-0 pt-1">
+                            {img.description}
+                          </p></div>
+                        </div>
+                      )}
+                    </div>
+                  </a>
+                ) : (
+                  <div class="relative h-48 sm:h-56 md:h-64 rounded-2xl overflow-hidden group shadow-lg">
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      width={cardDims[img.src]?.width}
+                      height={cardDims[img.src]?.height}
+                      class="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div class="absolute inset-0 z-10 bg-gradient-to-t from-primary-dark/80 via-primary-dark/25 to-transparent" />
+                    <div class="absolute inset-0 z-20 flex flex-col justify-end p-4 text-white">
+                      {img.label && (
+                        <p class="text-base md:text-lg font-bold">
+                          {img.label}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .hero-home-overlay {
+    background:
+      linear-gradient(
+        to bottom,
+        transparent 55%,
+        var(--color-primary) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-primary-dark) 80%, transparent) 0%,
+        color-mix(in srgb, var(--color-primary-dark) 55%, transparent) 35%,
+        color-mix(in srgb, var(--color-primary) 92%, transparent) 70%,
+        color-mix(in srgb, var(--color-primary) 92%, transparent) 100%
+      );
+  }
+
+  /* Seam: the hero overlay ends on flat --color-primary, and the section after
+     it starts with the same flat colour that fades into its own diagonal
+     gradient. Plain gradient layers only (no masks / pseudo overlays), so there
+     is nothing to re-rasterize in pieces while scrolling fast. */
+  :global(main .hero-home + .services-grid-section) {
+    background:
+      linear-gradient(to bottom, var(--color-primary) 0%, transparent 9rem),
+      linear-gradient(
+        135deg,
+        var(--color-primary) 0%,
+        var(--color-primary-darker) 50%,
+        var(--color-primary) 100%
+      );
+  }
+
+  /* Same flat fade above the section's own glow layer so the seam has no step. */
+  :global(main .hero-home + .services-grid-section)::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 9rem;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--color-primary) 0%, transparent 100%);
+  }
+
+  .gallery-mask {
+    /* Keep the masked, animated strip on its own layer and stop its paint from
+       leaking, so fast scrolling doesn't expose un-rasterized tiles below it. */
+    contain: paint;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8rem, #000 calc(100% - 8rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8rem, #000 calc(100% - 8rem), transparent);
+  }
+
+  /* The section right after the hero must not slide up on scroll: it would
+     reveal a gap (or the hero photo) behind it while it animates in. */
+  :global(.hero-home + .fade-in-section) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cta-button {
+    transform: scale(1);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.3s ease,
+                box-shadow 0.4s ease,
+                border-color 0.3s ease;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-transform: translateZ(0) scale(1);
+    transform: translateZ(0) scale(1);
+  }
+
+  .cta-button::before {
+    display: none !important;
+  }
+
+  .cta-button:hover {
+    -webkit-transform: translateZ(0) scale(1.05);
+    transform: translateZ(0) scale(1.05);
+  }
+
+  .cta-button:active {
+    -webkit-transform: translateZ(0) scale(1);
+    transform: translateZ(0) scale(1);
+  }
+
+  /*
+   * Seamless marquee: the track holds two identical slides.
+   * Every item — including each slide's last — carries the SAME trailing
+   * space via `margin-right`, so there is no larger gap at the seam and
+   * both slides are exactly equal width. With no slide-level gap/padding,
+   * translateX(-50%) lands item-for-item on the duplicate at every
+   * breakpoint, and the space at the wrap point matches the space between
+   * every other pair of cards.
+   */
+  .gallery-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: scroll 60s linear infinite;
+  }
+
+  .gallery-track:hover {
+    animation-play-state: paused;
+  }
+
+  .gallery-slide {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .gallery-item {
+    flex: none;
+    width: 200px;
+    margin-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .gallery-item {
+      flex: none;
+      width: 240px;
+      margin-right: 1.25rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .gallery-item {
+      flex: none;
+      width: 260px;
+      margin-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .gallery-item {
+      flex: none;
+      width: 280px;
+      margin-right: 1.5rem;
+    }
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-track {
+      animation: none;
+    }
+  }
+</style>

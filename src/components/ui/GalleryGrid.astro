@@ -1,0 +1,36 @@
+---
+import GalleryCard from "./GalleryCard.astro";
+
+interface Photo {
+  image: string;
+  alt?: string;
+  label?: string;
+  position?: string;
+}
+
+interface Props {
+  photos: Photo[];
+  class?: string;
+}
+
+const { photos = [], class: className } = Astro.props;
+
+const cols =
+  photos.length === 4
+    ? "sm:grid-cols-2 lg:grid-cols-4"
+    : photos.length === 2
+      ? "sm:grid-cols-2"
+      : photos.length === 1
+        ? "sm:grid-cols-1"
+        : "sm:grid-cols-2 lg:grid-cols-3";
+---
+
+{
+  photos.length > 0 && (
+    <div class:list={["grid grid-cols-1 gap-6 lg:gap-8", cols, className]}>
+      {photos.map((p) => (
+        <GalleryCard image={p.image} alt={p.alt} label={p.label} position={p.position} />
+      ))}
+    </div>
+  )
+}

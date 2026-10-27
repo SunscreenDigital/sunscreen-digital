@@ -1,0 +1,150 @@
+{
+  "navOrder": 2,
+  "title": "Digital Marketing in St. Augustine, FL | Websites, PPC & Social Media",
+  "city": "St. Augustine",
+  "description": "St. Augustine digital marketing agency: website design, Google Business Profile, PPC, social media and indoor billboard screens for local businesses. Free consultation.",
+  "keywords": "digital marketing St. Augustine FL, St. Augustine marketing agency, website design St. Augustine, St. Augustine PPC, St. Augustine social media management, indoor digital billboards St. Augustine, local SEO St. Augustine",
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "badge": "Premium Marketing Solutions",
+        "title": "Local Advertising and Digital Marketing Pros in St. Augustine, FL",
+        "subtitle": "Helping St. Augustine Businesses Get Noticed, On Screens and Online",
+        "buttonText": "Contact Our Advertising Experts",
+        "buttonHref": "/contact-us",
+        "image": "/images/st-augustine.avif",
+        "imageAlt": "Aerial view of the Castillo de San Marcos fort in St. Augustine, Florida"
+      }
+    },
+    {
+      "discriminant": "content",
+      "value": {
+        "title": "Get Noticed in St. Augustine",
+        "description": "St. Augustine is the nation's oldest city, and its shops, restaurants and tours compete for locals and millions of visitors every year. We're based right here on Market Street, and our <a href='/indoor-billboards/screen-advertising' class='content-link'>indoor digital billboard screens</a> already play in local venues.<br><br>Pair them with <a href='/solutions/foundational/website-design' class='content-link'>website design</a>, <a href='/solutions/foundational/google-business-profile' class='content-link'>Google Business Profile optimization</a>, <a href='/solutions/lead-gen/pay-per-click' class='content-link'>pay-per-click advertising</a> and <a href='/solutions/foundational/social-media-management' class='content-link'>social media management</a> for one plan that reaches St. Augustine customers on screens and online.",
+        "image": "/images/st-augustine-2.avif",
+        "imageAlt": "Red and white lighthouse surrounded by trees in St. Augustine, Florida",
+        "imagePosition": "right",
+        "buttonText": "Get Started",
+        "buttonHref": "/contact-us",
+        "badge": "Our Hometown",
+        "imageBadge": {
+          "title": "St. Augustine, FL",
+          "subtitle": "Our home base"
+        },
+        "imageFit": "match"
+      }
+    },
+    {
+      "discriminant": "features",
+      "value": {
+        "badge": "Why Choose Us",
+        "title": "Digital Marketing Experts Serving St. Augustine",
+        "columns": 4,
+        "features": [
+          {
+            "icon": "target",
+            "title": "Increased Foot Traffic",
+            "description": "Drive more visitors to your storefronts through indoor digital signage."
+          },
+          {
+            "icon": "megaphone",
+            "title": "Higher Brand Visibility",
+            "description": "Get seen in high-traffic venues and across digital platforms."
+          },
+          {
+            "icon": "share",
+            "title": "Improved Online Presence",
+            "description": "Strengthen your digital footprint with professionally managed social media."
+          },
+          {
+            "icon": "dollar",
+            "title": "More Qualified Leads",
+            "description": "Attract high-intent customers with targeted PPC campaigns."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "valueCards",
+      "value": {
+        "badge": "Our Process",
+        "title": "How We Work With St. Augustine Businesses",
+        "variant": "cards",
+        "cards": [
+          {
+            "icon": "message",
+            "title": "Step 1: Discovery Call",
+            "description": "We start with a free consultation to understand your business.",
+            "image": "/images/discovery-call.avif"
+          },
+          {
+            "icon": "palette",
+            "title": "Step 2: Custom Strategy",
+            "description": "We create a tailored marketing plan for your business.",
+            "image": "/images/custom-strategy.avif"
+          },
+          {
+            "icon": "rocket",
+            "title": "Step 3: Execution & Launch",
+            "description": "Our team handles all the work, from design to launch.",
+            "image": "/images/campaign-launch.avif"
+          },
+          {
+            "icon": "trending",
+            "title": "Step 4: Ongoing Optimization",
+            "description": "We monitor performance and continuously improve results.",
+            "image": "/images/tracking.avif"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "faq",
+      "value": {
+        "badge": "FAQs",
+        "title": "Common Questions About Our Services",
+        "faqs": [
+          {
+            "question": "Do you only work with businesses in St. Augustine?",
+            "answer": "While we specialize in serving St. Augustine businesses, we work with clients throughout Northeast Florida."
+          },
+          {
+            "question": "What types of businesses do you work with?",
+            "answer": "We work with businesses of all sizes and industries, from local shops to professional services."
+          },
+          {
+            "question": "How much do your services cost?",
+            "answer": "Every business has different needs. Contact us for a free consultation and personalized quote."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "locations",
+      "value": {
+        "badge": "Service Areas",
+        "title": "Serving St. Augustine and Surrounding Areas",
+        "variant": "overlay",
+        "locations": []
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "variant": "banner",
+        "title": "Ready to reach St. Augustine customers?",
+        "description": "Contact us today for a free consultation about St. Augustine advertising opportunities.",
+        "buttonText": "Get Free Quote",
+        "buttonHref": "/contact-us",
+        "image": "/images/st-augustine.avif",
+        "imageAlt": "Aerial view of the Castillo de San Marcos fort in St. Augustine, Florida"
+      }
+    }
+  ],
+  "metadata": {
+    "title": "Digital Marketing in St. Augustine, FL | {business}",
+    "description": "St. Augustine digital marketing agency: website design, Google Business Profile, PPC, social media and indoor billboard screens. Free consultation.",
+    "keywords": "digital marketing St. Augustine FL, St. Augustine marketing agency, website design St. Augustine, St. Augustine PPC, St. Augustine social media management, indoor digital billboards St. Augustine, local SEO St. Augustine"
+  }
+}

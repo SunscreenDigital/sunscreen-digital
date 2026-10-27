@@ -1,0 +1,385 @@
+---
+/**
+ * Scroll-expand video: the video starts as a rounded 16:9 card under the
+ * heading and grows to the full screen while the page scrolls, then the page
+ * carries on to the next section. It autoplays muted when it is near the
+ * viewport and has the browser's normal controls (play/pause, mute, volume,
+ * seek, fullscreen). The frame is always 16:9 so the video is never cropped. With reduced motion it falls
+ * back to a plain card with controls.
+ */
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  video: string;
+  poster?: string;
+}
+
+const { eyebrow, title, description, video, poster } = Astro.props;
+---
+
+<section class="scroll-video bg-white" data-scroll-video aria-label={title}>
+  <div class="scroll-video__stage">
+    <!-- Backdrop: a dark panel that grows out from behind the video until it fills the stage -->
+    <div class="scroll-video__bg" aria-hidden="true"></div>
+
+    <!-- Heading: sits above the card, then scrolls up out of view as it expands -->
+    <div class="scroll-video__head">
+      {
+        eyebrow && (
+          <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-primary/5 border border-primary-light/30">
+            <span class="w-2 h-2 rounded-full bg-primary-light" />
+            <span class="section-eyebrow text-primary">{eyebrow}</span>
+          </div>
+        )
+      }
+      {title && <h2 class="section-title mb-4 text-primary">{title}</h2>}
+      {description && <p class="section-description text-primary-dark max-w-2xl mx-auto" set:html={description} />}
+    </div>
+
+    <!-- Frame grows from card size to the largest 16:9 box that fits the screen -->
+    <div class="scroll-video__frame">
+      <video
+        class="scroll-video__video"
+        controls
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={title}
+        data-poster={poster}
+        data-scroll-video-el
+      >
+        <source src={video} type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scroll-video {
+    --p: 0; /* expand progress, 0 = card, 1 = full size (set by script) */
+    --nav-h: 6rem; /* sticky navbar height (measured by script); the stage sits below it */
+    /* All sizes use the stage's own units (cqw / cqh), so scrollbars don't skew
+       them. The frame is always exactly 16:9, so the video is never cropped
+       or letterboxed. */
+    --side0: 5cqw;
+    --top0: 42cqh;
+    --radius0: 1.5rem;
+    /* card width: as wide as the side margins and the space under the heading allow */
+    --w0: min(100cqw - 2 * var(--side0), (100cqh - var(--top0) - 3cqh) * 1.7778);
+    /* final width: the largest 16:9 box that fits the screen */
+    --wf: min(100cqw, 100cqh * 1.7778);
+    --w: calc(var(--w0) + (var(--wf) - var(--w0)) * var(--p));
+    /* backdrop panel: a margin around the video that starts growing right after
+       the heading has begun to leave (p = 0.08) and covers the whole stage by
+       p = 0.75 (eased), so white turns dark by being covered, never by blending
+       through grey */
+    --pb: min(1, max(0, calc((var(--p) - 0.08) / 0.67)));
+    --m: calc(var(--pb) * var(--pb) * 100cqw);
+    --tf: calc((100cqh - var(--wf) * 0.5625) / 2);
+    /* everything moves together from the first scroll: the card rises as it grows,
+       while the heading (faster) leaves the top, so they never collide */
+    --pt: var(--p);
+    /* ...but never lets the bottom edge leave the stage while the card grows */
+    --t: min(
+      calc(var(--top0) + (var(--tf) - var(--top0)) * var(--pt)),
+      calc(100cqh - var(--w) * 0.5625 - 2cqh * (1 - var(--p)))
+    );
+    position: relative;
+    /* stage (viewport minus navbar) + scroll distance to expand and hold briefly */
+    height: calc(100svh - var(--nav-h) + 110vh);
+  }
+
+  @media (min-width: 768px) {
+    .scroll-video {
+      --side0: 14cqw;
+      --top0: 36cqh;
+    }
+  }
+
+  .scroll-video__stage {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    height: calc(100svh - var(--nav-h));
+    overflow: hidden;
+    container-type: size;
+  }
+
+  .scroll-video__bg {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: calc(var(--t) - var(--m));
+    width: calc(var(--w) + 2 * var(--m));
+    height: calc(var(--w) * 0.5625 + 2 * var(--m));
+    transform: translateX(-50%);
+    border-radius: calc(var(--radius0) + var(--m) * 0.5);
+    background:
+      radial-gradient(
+        ellipse 60% 45% at 50% 0%,
+        color-mix(in srgb, var(--color-primary-light) 14%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(to bottom, var(--color-primary), var(--color-primary-dark));
+  }
+
+  .scroll-video__head {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 0;
+    padding: 2.25rem 1rem 0;
+    text-align: center;
+    /* exits upward like the rest of the page scrolling away, completely gone by
+       p = 0.2, before the dark panel can reach it (and it sits under the panel) */
+    transform: translateY(calc(-1 * min(1, var(--p) * 5) * 115%));
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    .scroll-video__head {
+      padding-top: 3.5rem;
+    }
+  }
+
+  .scroll-video__frame {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: var(--t);
+    width: var(--w);
+    height: calc(var(--w) * 0.5625);
+    transform: translateX(-50%);
+    border-radius: calc(var(--radius0) * (1 - var(--p)));
+    overflow: hidden;
+    background: var(--color-primary-dark);
+    box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.35);
+  }
+
+  .scroll-video__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* frame is 16:9, same as the video, so nothing is cut */
+    background: var(--color-primary-dark);
+  }
+
+  /* The expanding effect is for desktops and laptops only (wide screen, mouse or
+     trackpad). Phones, tablets and reduced-motion get a plain card under the
+     heading, with controls: no pinning, no expanding, no autoplay. The script
+     uses the same query. */
+  @media not all and (min-width: 1024px) and (min-height: 600px) and (hover: hover) and (pointer: fine), (prefers-reduced-motion: reduce) {
+    .scroll-video {
+      height: auto;
+      padding: 4rem 0;
+    }
+    .scroll-video__stage {
+      position: relative;
+      top: auto;
+      height: auto;
+      overflow: visible;
+      container-type: normal;
+    }
+    .scroll-video__bg {
+      display: none;
+    }
+    .scroll-video__head {
+      position: relative;
+      padding: 0 1rem 2rem;
+      transform: none;
+    }
+    .scroll-video__frame {
+      position: relative;
+      left: auto;
+      top: auto;
+      transform: none;
+      width: calc(100% - 2rem);
+      height: auto;
+      max-width: 64rem;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius0);
+    }
+  }
+
+  /* The floating "Ask for a Free Scan" button would sit on top of the video
+     controls, so it steps aside while this section is on screen. */
+  :global(html[data-scroll-video-active] #free-scan-button) {
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  type Instance = {
+    root: HTMLElement;
+    video: HTMLVideoElement;
+    near: boolean;
+    inView: boolean;
+    frameInView: boolean;
+    userPaused: boolean;
+    ownPause: boolean;
+    ownVolume: boolean;
+    soundChosen: boolean;
+  };
+
+  // Same query as the CSS: only desktops/laptops get the expanding effect.
+  const staticMq = window.matchMedia(
+    "not all and (min-width: 1024px) and (min-height: 600px) and (hover: hover) and (pointer: fine), (prefers-reduced-motion: reduce)"
+  );
+
+  const instances = new Set<Instance>();
+  let ticking = false;
+
+  const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+
+  function update() {
+    ticking = false;
+    let active = false;
+    instances.forEach((inst) => {
+      if (!inst.root.isConnected) {
+        instances.delete(inst);
+        return;
+      }
+      if (staticMq.matches) {
+        // plain card: only step the floating button aside while the video itself is on screen
+        if (inst.frameInView) active = true;
+        return;
+      }
+      // read first, then write custom properties
+      const vh = window.innerHeight;
+      const navH = document.getElementById("main-header")?.getBoundingClientRect().height ?? 96;
+      const top = inst.root.getBoundingClientRect().top;
+      inst.root.style.setProperty("--nav-h", `${Math.round(navH)}px`);
+      // the stage pins just under the navbar; expansion runs over the next
+      // 90% of a viewport of scrolling
+      inst.root.style.setProperty("--p", clamp((navH - top) / (vh * 0.9)).toFixed(4));
+      if (inst.inView) active = true;
+    });
+    document.documentElement.toggleAttribute("data-scroll-video-active", active);
+  }
+
+  function request() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  // The video always starts muted. In the expanding layout it is a muted loop
+  // that autoplays near the viewport. In the plain card the visitor presses play
+  // (see the play handler: that first press turns the sound on).
+  function setMuted(inst: Instance, muted: boolean) {
+    if (inst.video.muted === muted) return;
+    inst.ownVolume = true; // volumechange fires asynchronously; flag our own change
+    inst.video.muted = muted;
+  }
+
+  function applyMode(inst: Instance) {
+    const { video } = inst;
+    setMuted(inst, true);
+    inst.soundChosen = false;
+    if (staticMq.matches) {
+      if (!video.paused) {
+        inst.ownPause = true;
+        video.pause();
+      }
+      video.loop = false;
+      inst.root.style.removeProperty("--p");
+    } else {
+      video.loop = true;
+      inst.userPaused = false;
+      if (inst.near) video.play().catch(() => {});
+    }
+  }
+
+  function init() {
+    document.querySelectorAll<HTMLElement>("[data-scroll-video]").forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+
+      const video = root.querySelector<HTMLVideoElement>("[data-scroll-video-el]");
+      if (!video) return;
+
+      const inst: Instance = { root, video, near: false, inView: false, frameInView: false, userPaused: false, ownPause: false, ownVolume: false, soundChosen: false };
+      instances.add(inst);
+      applyMode(inst);
+
+      // A pause the visitor makes is respected: we don't restart it on scroll.
+      video.addEventListener("pause", () => {
+        // the pause event fires asynchronously, so our own pause is flagged and
+        // consumed here rather than reset right after calling pause()
+        if (inst.ownPause) inst.ownPause = false;
+        else inst.userPaused = true;
+      });
+      video.addEventListener("play", () => {
+        inst.userPaused = false;
+        // Plain card: pressing play is the visitor's choice to hear it, so the
+        // first press turns the sound on (unless they already set it themselves).
+        if (staticMq.matches && !inst.soundChosen) {
+          inst.soundChosen = true;
+          setMuted(inst, false);
+        }
+      });
+      // Any mute/unmute the visitor makes with the controls is final.
+      video.addEventListener("volumechange", () => {
+        if (inst.ownVolume) inst.ownVolume = false;
+        else inst.soundChosen = true;
+      });
+
+      // Autoplay (muted) only in the expanding layout, and only while near the viewport.
+      new IntersectionObserver(
+        (entries) => {
+          const near = entries[0].isIntersecting;
+          // the poster is fetched only once the section is close, so it never
+          // competes with the hero image for bandwidth
+          if (near && !video.poster && video.dataset.poster) video.poster = video.dataset.poster;
+          if (near === inst.near) return;
+          inst.near = near;
+          if (staticMq.matches) return;
+          if (near) {
+            if (!inst.userPaused) video.play().catch(() => {});
+          } else if (!video.paused) {
+            inst.ownPause = true;
+            video.pause();
+          }
+        },
+        { rootMargin: "100% 0px" }
+      ).observe(root);
+
+      // Tracks when the section is actually on screen (to move the floating button aside).
+      new IntersectionObserver(
+        (entries) => {
+          inst.inView = entries[0].isIntersecting;
+          request();
+        },
+        { threshold: 0 }
+      ).observe(root);
+
+      const frame = root.querySelector(".scroll-video__frame");
+      if (frame) {
+        new IntersectionObserver(
+          (entries) => {
+            inst.frameInView = entries[0].isIntersecting;
+            request();
+          },
+          { threshold: 0 }
+        ).observe(frame);
+      }
+    });
+
+    // first measurement after the first frame has been laid out (no forced reflow)
+    requestAnimationFrame(() => request());
+  }
+
+  staticMq.addEventListener("change", () => {
+    instances.forEach(applyMode);
+    request();
+  });
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request, { passive: true });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  document.addEventListener("astro:after-swap", init);
+</script>

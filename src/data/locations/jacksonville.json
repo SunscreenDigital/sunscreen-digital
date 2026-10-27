@@ -1,0 +1,150 @@
+{
+  "navOrder": 1,
+  "title": "Jacksonville, FL Digital Marketing Agency | Websites, PPC & Local SEO",
+  "city": "Jacksonville",
+  "description": "Digital marketing for Jacksonville businesses: website design, local SEO, Google Business Profile, PPC, social media ads, connected TV and geofencing. Book a free consultation.",
+  "keywords": "digital marketing Jacksonville FL, Jacksonville marketing agency, website design Jacksonville, Jacksonville PPC, Jacksonville social media advertising, local SEO Jacksonville, geofencing Jacksonville, connected TV advertising Jacksonville",
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "badge": "Premium Marketing Solutions",
+        "title": "Local Advertising and Digital Marketing Pros in Jacksonville, FL",
+        "subtitle": "Helping Jacksonville Businesses Get Noticed, On Screens and Online",
+        "buttonText": "Contact Our Advertising Experts",
+        "buttonHref": "/contact-us",
+        "image": "/images/jacksonville.avif",
+        "imageAlt": "Jacksonville, Florida skyline under a blue sky"
+      }
+    },
+    {
+      "discriminant": "content",
+      "value": {
+        "title": "Reach Every Corner of Jacksonville",
+        "description": "Jacksonville is Florida's most populous city and the largest by land area in the contiguous U.S., so one tactic is never enough.<br><br>We help Jacksonville businesses show up with <a href='/solutions/foundational/google-business-profile' class='content-link'>Google Business Profile optimization</a>, <a href='/solutions/foundational/website-design' class='content-link'>website design</a>, <a href='/solutions/lead-gen/pay-per-click' class='content-link'>pay-per-click advertising</a> and <a href='/solutions/lead-gen/social-media-advertising' class='content-link'>social media advertising</a>, then add <a href='/solutions/branding-awareness/display-geofencing' class='content-link'>geofencing</a> and <a href='/solutions/branding-awareness/connected-tv' class='content-link'>connected TV ads</a> that reach people near your storefront.",
+        "image": "/images/jacksonville-2.avif",
+        "imageAlt": "Green steel bridge over the St. Johns River in Jacksonville, Florida",
+        "imagePosition": "right",
+        "buttonText": "Get Started",
+        "buttonHref": "/contact-us",
+        "badge": "Northeast Florida's Biggest Market",
+        "imageBadge": {
+          "title": "Jacksonville, FL",
+          "subtitle": "Duval County and the Beaches"
+        },
+        "imageFit": "match"
+      }
+    },
+    {
+      "discriminant": "features",
+      "value": {
+        "badge": "Why Choose Us",
+        "title": "Digital Marketing Experts Serving Jacksonville",
+        "columns": 4,
+        "features": [
+          {
+            "icon": "target",
+            "title": "Increased Foot Traffic",
+            "description": "Drive more visitors to your storefronts through indoor digital signage."
+          },
+          {
+            "icon": "megaphone",
+            "title": "Higher Brand Visibility",
+            "description": "Get seen in high-traffic venues and across digital platforms."
+          },
+          {
+            "icon": "share",
+            "title": "Improved Online Presence",
+            "description": "Strengthen your digital footprint with professionally managed social media."
+          },
+          {
+            "icon": "dollar",
+            "title": "More Qualified Leads",
+            "description": "Attract high-intent customers with targeted PPC campaigns."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "valueCards",
+      "value": {
+        "badge": "Our Process",
+        "title": "How We Work With Jacksonville Businesses",
+        "variant": "cards",
+        "cards": [
+          {
+            "icon": "message",
+            "title": "Step 1: Discovery Call",
+            "description": "We start with a free consultation to understand your business.",
+            "image": "/images/discovery-call.avif"
+          },
+          {
+            "icon": "palette",
+            "title": "Step 2: Custom Strategy",
+            "description": "We create a tailored marketing plan for your business.",
+            "image": "/images/custom-strategy.avif"
+          },
+          {
+            "icon": "rocket",
+            "title": "Step 3: Execution & Launch",
+            "description": "Our team handles all the work, from design to launch.",
+            "image": "/images/campaign-launch.avif"
+          },
+          {
+            "icon": "trending",
+            "title": "Step 4: Ongoing Optimization",
+            "description": "We monitor performance and continuously improve results.",
+            "image": "/images/tracking.avif"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "faq",
+      "value": {
+        "badge": "FAQs",
+        "title": "Common Questions About Our Services",
+        "faqs": [
+          {
+            "question": "Do you only work with businesses in Jacksonville?",
+            "answer": "While we specialize in serving Jacksonville businesses, we work with clients throughout Northeast Florida."
+          },
+          {
+            "question": "What types of businesses do you work with?",
+            "answer": "We work with businesses of all sizes and industries, from local shops to professional services."
+          },
+          {
+            "question": "How much do your services cost?",
+            "answer": "Every business has different needs. Contact us for a free consultation and personalized quote."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "locations",
+      "value": {
+        "badge": "Service Areas",
+        "title": "Serving Jacksonville and Surrounding Areas",
+        "variant": "overlay",
+        "locations": []
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "variant": "banner",
+        "title": "Ready to reach Jacksonville customers?",
+        "description": "Contact us today for a free consultation about Jacksonville advertising opportunities.",
+        "buttonText": "Get Free Quote",
+        "buttonHref": "/contact-us",
+        "image": "/images/jacksonville.avif",
+        "imageAlt": "Jacksonville, Florida skyline under a blue sky"
+      }
+    }
+  ],
+  "metadata": {
+    "title": "Digital Marketing in Jacksonville, FL | {business}",
+    "description": "Digital marketing for Jacksonville businesses: website design, local SEO, Google Business Profile, PPC, social media ads, connected TV and geofencing.",
+    "keywords": "digital marketing Jacksonville FL, Jacksonville marketing agency, website design Jacksonville, Jacksonville PPC, Jacksonville social media advertising, local SEO Jacksonville, geofencing Jacksonville, connected TV advertising Jacksonville"
+  }
+}

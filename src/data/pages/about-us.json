@@ -1,0 +1,150 @@
+{
+  "navOrder": 2,
+  "navLabel": "About Us",
+  "title": "About Us",
+  "description": "Unleash the Power of Digital Marketing!",
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "badge": "Learn About Our Story",
+        "title": "About Us",
+        "subtitle": "{business} - Built for local businesses.",
+        "buttonText": "Get In Touch",
+        "buttonHref": "/contact-us",
+        "image": "/images/st-augustine-about-banner.avif",
+        "imageAlt": "Aerial view of the St. Augustine waterfront at sunset"
+      }
+    },
+    {
+      "discriminant": "content",
+      "value": {
+        "badge": "Who We Are",
+        "variant": "image-card",
+        "title": "Empowering {city} Businesses",
+        "description": "Sunscreen Digital was founded with a passion for helping local businesses shine. Originally from New York, our family made the move to the beautiful beaches of St. Augustine, Florida, bringing with us a deep understanding of the fast-paced city and a love for our new coastal community. As a family-owned business, we take pride in building personal relationships with our clients, offering tailored digital marketing and advertising solutions. Whether you’re looking to grow your business locally or reach a broader audience, we’re here to provide the expertise and care that comes from a company that values community and family.",
+        "image": "/logo/sunscreen-digital-logo.avif",
+        "imagePosition": "left",
+        "background": "gray",
+        "imageFit": "contain",
+        "gallery": [
+          {
+            "image": "/images/team-1.avif",
+            "alt": "Brian Tropea, Sunscreen Digital",
+            "label": "Brian Tropea, Owner"
+          },
+          {
+            "image": "/images/team-family.avif",
+            "alt": "The Sunscreen Digital family in St. Augustine"
+          },
+          {
+            "image": "/images/team-2.avif",
+            "alt": "Noah Campbell, Sunscreen Digital"
+          },
+          {
+            "image": "/images/about-team-duo.avif",
+            "alt": "Two members of the Sunscreen Digital team in branded shirts"
+          },
+          {
+            "image": "/images/about-team-office.avif",
+            "alt": "The Sunscreen Digital team working together at a desk"
+          },
+          {
+            "image": "/images/about-team-night.avif",
+            "alt": "The Sunscreen Digital team after an evening event",
+            "position": "center 30%"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "valueCards",
+      "value": {
+        "badge": "Why Choose Us",
+        "title": "What Sets Us Apart",
+        "variant": "overlay",
+        "cards": [
+          {
+            "icon": "mappin",
+            "title": "Experts in Local Marketing",
+            "description": "Our marketing strategies are finely tuned to reach your specific community. From <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>indoor digital billboards</a></strong> to robust <strong><a href='/solutions' class='content-link'>digital campaigns</a></strong>, we ensure your brand connects with the people who matter most, those in your immediate vicinity who are most likely to become loyal customers.",
+            "image": "/images/local-marketing-experts.avif"
+          },
+          {
+            "icon": "users",
+            "title": "Community-Based Advertising",
+            "description": "We understand the value of community and tailor our campaigns to resonate with local values and interests. This approach not only boosts your brand's visibility but also fosters a strong, positive relationship with your audience. Explore our <strong><a href='/indoor-billboards/locations' class='content-link'>venue network</a></strong> across {city}.",
+            "image": "/images/community-advertising.avif"
+          },
+          {
+            "icon": "dollar",
+            "title": "Affordability",
+            "description": "We offer cost-effective marketing solutions tailored to your budget, providing exceptional value without compromising on quality or impact.",
+            "image": "/images/affordability.avif"
+          },
+          {
+            "icon": "sparkles",
+            "title": "Amazing Creative",
+            "description": "Our team excels at creating dynamic, engaging content that stands out. Whether it's eye-catching visuals or compelling messaging, we ensure your advertisements capture and retain the attention of your target audience. From <strong><a href='/solutions/foundational/social-media-management' class='content-link'>social media content</a></strong> to <strong><a href='/solutions/lead-gen/pay-per-click' class='content-link'>PPC campaigns</a></strong>, we deliver results.",
+            "image": "/images/amazing-creative.avif"
+          },
+          {
+            "icon": "award",
+            "title": "A Proven Track Record",
+            "description": "We have a history of successful campaigns that drive results. Our clients have seen significant increases in brand awareness, foot traffic, and customer engagement. Our proven strategies are designed to deliver measurable outcomes that contribute to your business growth.",
+            "image": "/images/track-record.avif"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "photoGallery",
+      "value": {
+        "badge": "Out In The Community",
+        "title": "Real People, Real {city} Businesses",
+        "description": "A look at the local business owners and partners we get to work with.",
+        "background": "gray",
+        "photos": [
+          {
+            "image": "/images/about-partner-van.avif",
+            "alt": "Local business partners celebrating in front of their service van",
+            "position": "center 40%"
+          },
+          {
+            "image": "/images/about-partner-thumbs-up.avif",
+            "alt": "Two local business owners giving a thumbs up"
+          },
+          {
+            "image": "/images/about-partner-garage.avif",
+            "alt": "Sunscreen Digital team member with a local business owner in a garage",
+            "position": "center 30%"
+          },
+          {
+            "image": "/images/about-partner-lot.avif",
+            "alt": "Sunscreen Digital team members standing in a local business lot"
+          },
+          {
+            "image": "/images/about-partner-neighborhood.avif",
+            "alt": "Sunscreen Digital team member on site in a St. Augustine neighborhood"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "locations",
+      "value": {
+        "badge": "Service Areas",
+        "title": "We Put Local Brands on the Map",
+        "description": "Our <strong><a href='/indoor-billboards/locations' class='content-link'>network</a></strong> spans across {city}'s most popular neighborhoods and venues",
+        "variant": "full",
+        "mapUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
+        "locations": []
+      }
+    }
+  ],
+  "metadata": {
+    "title": "About {business} | Local Business Branding",
+    "description": "Discover how we help businesses stay top of mind where customers eat, work, live, and play through signage and digital marketing.",
+    "keywords": "{city} marketing agency about, marketing company {city}, digital marketing team {city}, {city} advertising agency team, marketing agency story"
+  }
+}
