@@ -53,7 +53,7 @@ const defaults = {
     ogImage: "/logo/sunscreen-digital-logo.avif",
     twitterHandle: "",
   },
-  analytics: { googleAnalyticsId: "" },
+  analytics: { googleAnalyticsId: "", googleSiteVerification: "" },
 };
 
 // ─── URL Resolution Chain (Vercel-aware) ─────────────────────────────────────
@@ -173,6 +173,9 @@ export const siteConfig = {
 
   analytics: {
     googleAnalyticsId: siteData.analytics?.googleAnalyticsId || "",
+    // Search Console ownership token (the content of google-site-verification)
+    googleSiteVerification:
+      (siteData.analytics as { googleSiteVerification?: string })?.googleSiteVerification || "",
   },
 
   // Forms are delivered by the shared email router (see docs/EMAIL_ROUTER.md).

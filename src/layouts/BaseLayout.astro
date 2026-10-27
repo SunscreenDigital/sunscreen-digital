@@ -100,6 +100,40 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content={siteConfig.colors.primary} />
+    {siteConfig.analytics.googleSiteVerification && (
+      <meta name="google-site-verification" content={siteConfig.analytics.googleSiteVerification} />
+    )}
+
+    {/* Google tag (gtag.js) */}
+    {siteConfig.analytics.googleAnalyticsId && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.analytics.googleAnalyticsId}`}
+        />
+        <script is:inline define:vars={{ gaId: siteConfig.analytics.googleAnalyticsId }}>
+          window.dataLayer = window.dataLayer || [];
+          // define:vars wraps this in a function, so expose gtag globally
+          window.gtag = function(){window.dataLayer.push(arguments);};
+          window.gtag('js', new Date());
+          window.gtag('config', gaId);
+
+          // Lead clicks: phone_click / email_click on any tel: or mailto: link
+          document.addEventListener('click', function (e) {
+            var link = e.target instanceof Element && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+            if (!link) return;
+            var href = link.getAttribute('href');
+            var isPhone = /^tel:/i.test(href);
+            window.gtag('event', isPhone ? 'phone_click' : 'email_click', {
+              link_url: href,
+              link_text: (link.textContent || '').trim().slice(0, 100),
+              contact_method: isPhone ? 'phone' : 'email',
+            });
+          }, true);
+        </script>
+      </>
+    )}
 
     {/* Astro 6 Fonts API — handles preload, font-face, and fallback metrics */}
     <Font cssVariable="--font-poppins" preload />

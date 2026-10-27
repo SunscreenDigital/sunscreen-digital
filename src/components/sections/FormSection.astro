@@ -625,7 +625,10 @@ const descriptionColorClasses = {
     render: (el: HTMLElement, opts: Record<string, unknown>) => string;
     reset: (id?: string) => void;
   };
-  const win = window as unknown as { turnstile?: TurnstileApi };
+  const win = window as unknown as {
+    turnstile?: TurnstileApi;
+    gtag?: (...args: unknown[]) => void;
+  };
 
   const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
@@ -817,6 +820,9 @@ const descriptionColorClasses = {
           if (widgetId) win.turnstile?.reset(widgetId);
           return;
         }
+
+        // GA4 lead conversion (mark generate_lead as a key event in GA4)
+        win.gtag?.("event", "generate_lead", { form_id: formId, form_name: formName });
 
         form.classList.add("hidden");
         successMessage?.classList.remove("hidden");

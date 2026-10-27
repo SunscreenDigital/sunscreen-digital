@@ -64,7 +64,8 @@
     "turnstileSiteKey": "0x4AAAAAADKhJyfnNE7mGUQF"
   },
   "analytics": {
-    "googleAnalyticsId": ""
+    "googleAnalyticsId": "G-JLJFS4Z25D",
+    "googleSiteVerification": "oHl2L7ixPOWtggD8lBzBNG3L-NB31bBGDdMqwbuilBg"
   },
   "integrations": {
     "googleMapsEmbedUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
