@@ -86,6 +86,8 @@ const logoSrcSet = await imgSrcSet(siteConfig.logo.whiteSrc);
             sizes={logoSrcSet ? "(min-width: 768px) 184px, 143px" : undefined}
             width={logoDims?.width}
             height={logoDims?.height}
+            loading="lazy"
+            decoding="async"
             class="h-28 md:h-36 w-auto transition-transform group-hover:scale-105"
           />
         </a>

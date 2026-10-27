@@ -231,6 +231,8 @@ const logoSrcSet = await imgSrcSet(siteConfig.logo.src);
                                           <img
                                             src={item.thumbnail}
                                             alt={item.title}
+                                            loading="lazy"
+                                            decoding="async"
                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                           />
                                           <div class="absolute inset-0 bg-gradient-to-t from-primary-dark/80 to-transparent" />

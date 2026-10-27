@@ -107,17 +107,30 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
     {/* Google tag (gtag.js) */}
     {siteConfig.analytics.googleAnalyticsId && (
       <>
-        <script
-          is:inline
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.analytics.googleAnalyticsId}`}
-        />
         <script is:inline define:vars={{ gaId: siteConfig.analytics.googleAnalyticsId }}>
           window.dataLayer = window.dataLayer || [];
           // define:vars wraps this in a function, so expose gtag globally
           window.gtag = function(){window.dataLayer.push(arguments);};
           window.gtag('js', new Date());
           window.gtag('config', gaId);
+
+          // gtag.js is ~175 KB of JS; loading it during page load competes with
+          // the hero image and costs mobile LCP. Calls above queue in dataLayer
+          // and are sent once the library arrives: on the first interaction,
+          // or shortly after the page has finished loading.
+          var gaLoaded = false;
+          var gaEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'];
+          function loadGtag() {
+            if (gaLoaded) return;
+            gaLoaded = true;
+            gaEvents.forEach(function (t) { window.removeEventListener(t, loadGtag); });
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+            document.head.appendChild(s);
+          }
+          gaEvents.forEach(function (t) { window.addEventListener(t, loadGtag, { once: true, passive: true }); });
+          window.addEventListener('load', function () { setTimeout(loadGtag, 3500); });
 
           // Lead clicks: phone_click / email_click on any tel: or mailto: link
           document.addEventListener('click', function (e) {
