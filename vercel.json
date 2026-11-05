@@ -28,6 +28,15 @@
       ]
     },
     {
+      "source": "/(docs/.*|pricing|pricing/|pricing-10|pricing-10/)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

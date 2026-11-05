@@ -51,6 +51,8 @@ export default defineConfig({
     sitemap({
       // case study detail pages are server-rendered; their sitemap is built live
       customSitemaps: [`${SITE_URL}/sitemap-case-studies.xml`],
+      // price lists are shared with clients by direct link only
+      filter: (page) => !/\/pricing(-10)?\/?$/.test(page),
       // canonical URLs have no trailing slash (see BaseLayout), so list the same form
       serialize: (item) => ({
         ...item,

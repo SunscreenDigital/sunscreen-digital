@@ -1,0 +1,23 @@
+---
+import PageLayout from "~/layouts/PageLayout.astro";
+import PriceSheet from "~/components/sections/PriceSheet.astro";
+
+// Shared with clients by direct link only: not in the menu, sitemap or search results.
+const metadata = {
+  title: "Services & Pricing | Sunscreen Digital",
+  description:
+    "Sunscreen Digital services and pricing: ads management, Google Business Profile, websites, SEO, social media, photo and video, indoor screen advertising and more.",
+  noindex: true,
+  nofollow: true,
+};
+---
+
+<PageLayout metadata={metadata}>
+  <PriceSheet
+    title="Services & Pricing"
+    image="/images/pricing"
+    pdf="/docs/sunscreen-digital-price-list.pdf"
+    downloadName="Sunscreen Digital Price List.pdf"
+    alt="Sunscreen Digital services and pricing sheet listing one-time projects and monthly services"
+  />
+</PageLayout>

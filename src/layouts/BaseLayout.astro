@@ -67,6 +67,7 @@ const CRUMB_URL_OVERRIDES: Record<string, string> = {
 const CRUMB_NAME_OVERRIDES: Record<string, string> = {
   "st-augustine": "St. Augustine",
   daytona: "Daytona Beach",
+  "pricing-10": "Pricing",
 };
 const segments = pathname === "/" ? [] : pathname.split("/").filter(Boolean);
 const crumbs: Array<{ name: string; url?: string }> = [{ name: "Home", url: "/" }];
