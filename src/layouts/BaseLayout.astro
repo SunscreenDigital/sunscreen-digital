@@ -12,7 +12,9 @@ import {
   websiteSchema,
   webPageSchema,
   breadcrumbSchema,
+  personSchema,
 } from "~/lib/schemas";
+import pageDates from "~/data/page-dates.json";
 import "~/styles/global.css";
 
 export interface Props {
@@ -57,22 +59,38 @@ const NO_PAGE_PATHS = new Set([
   "/solutions/branding-awareness",
   "/indoor-billboards",
 ]);
+// City pages live at /locations/<city>, but there is no /locations landing page: the
+// "Locations" crumb points at the indoor billboard locations page instead.
+const CRUMB_URL_OVERRIDES: Record<string, string> = {
+  "/locations": "/indoor-billboards/locations",
+};
+const CRUMB_NAME_OVERRIDES: Record<string, string> = {
+  "st-augustine": "St. Augustine",
+  daytona: "Daytona Beach",
+};
 const segments = pathname === "/" ? [] : pathname.split("/").filter(Boolean);
 const crumbs: Array<{ name: string; url?: string }> = [{ name: "Home", url: "/" }];
 segments.forEach((seg: string, i: number) => {
   const path = "/" + segments.slice(0, i + 1).join("/");
-  const name = seg
-    .split("-")
-    .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
+  const name =
+    CRUMB_NAME_OVERRIDES[seg] ||
+    seg
+      .split("-")
+      .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
   // Last crumb is always non-linked (current page); intermediate crumbs link
   // unless no landing page exists at their path.
   const isLast = i === segments.length - 1;
-  const url = isLast || NO_PAGE_PATHS.has(path) ? undefined : path;
+  const url = isLast || NO_PAGE_PATHS.has(path) ? undefined : CRUMB_URL_OVERRIDES[path] || path;
   crumbs.push({ name, url });
 });
 
 // ─── Schemas ─────────────────────────────────────────────────────────────────
+// Real first/latest commit dates of the page's content file (npm run dates); pages without
+// one, such as the case studies, simply carry no dates.
+const pageDate = (pageDates as Record<string, { published: string; modified: string }>)[
+  pathname === "/" ? "home" : segments[segments.length - 1]
+];
 const baseSchemas: any[] = [
   organizationSchema(),
   brandOrganizationSchema(),
@@ -82,6 +100,8 @@ const baseSchemas: any[] = [
     name: title,
     description,
     image,
+    datePublished: pageDate?.published,
+    dateModified: pageDate?.modified,
     type:
       pathname === "/about-us" ? "AboutPage" : pathname === "/contact-us" ? "ContactPage" : "WebPage",
   }),
@@ -90,6 +110,13 @@ const baseSchemas: any[] = [
 // that are plain text in the UI (no landing page, see NO_PAGE_PATHS) are left out.
 const schemaCrumbs = crumbs.filter((c, i) => c.url || i === crumbs.length - 1);
 if (crumbs.length > 1) baseSchemas.push(breadcrumbSchema(schemaCrumbs));
+// The owners as Person entities on every page, unless the page already declares them.
+const declaredPeople = new Set(
+  extraSchemas.filter((x: any) => x?.["@type"] === "Person").map((x: any) => x.name)
+);
+siteConfig.team
+  .filter((t) => !declaredPeople.has(t.name))
+  .forEach((t) => baseSchemas.push(personSchema({ name: t.name, jobTitle: t.jobTitle, image: t.image, description: t.description, alumniOf: t.alumniOf, sameAs: t.sameAs })));
 const allSchemas = [...baseSchemas, ...extraSchemas];
 ---
 

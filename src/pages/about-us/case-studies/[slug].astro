@@ -4,7 +4,6 @@
 // study at build time (a fresh publish needs a rebuild). Styled to this
 // template: eyebrow pills, primary/teal accents, the border-l-4 card DNA.
 import PageLayout from "~/layouts/PageLayout.astro";
-import MapSection from "~/components/sections/MapSection.astro";
 import FAQs from "~/components/sections/FAQs.astro";
 import { getCaseStudy } from "~/lib/case-studies";
 import type { CaseStudy } from "~/lib/case-studies";
@@ -371,13 +370,6 @@ const metadata = {
     </div>
   </article>
 
-  <MapSection
-    eyebrow="Where We Work"
-    title="Our Coverage Area"
-    description="Explore the locations where we help local businesses grow."
-    mapUrl="https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F"
-    background="white"
-  />
 
   <FAQs
     title="Frequently Asked Questions"

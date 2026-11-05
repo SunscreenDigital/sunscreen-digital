@@ -1,4 +1,6 @@
 ---
+import { imgDims } from "~/lib/imageSize";
+
 interface Brand {
   name: string;
   logo: string;
@@ -22,6 +24,9 @@ const {
   speed = 30,
 } = Astro.props;
 
+const dimsByLogo = Object.fromEntries(
+  await Promise.all(brands.map(async (b) => [b.logo, await imgDims(b.logo)] as const))
+);
 const sliderId = `slider-${Math.random().toString(36).substr(2, 9)}`;
 ---
 
@@ -79,6 +84,8 @@ const sliderId = `slider-${Math.random().toString(36).substr(2, 9)}`;
                 <img
                   src={brand.logo}
                   alt={brand.name}
+                  width={dimsByLogo[brand.logo]?.width}
+                  height={dimsByLogo[brand.logo]?.height}
                   class="h-16 w-auto object-contain mx-auto"
                   loading="lazy"
                 />

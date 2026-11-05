@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "dates": "node scripts/page-dates.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.6",

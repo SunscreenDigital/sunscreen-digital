@@ -8,9 +8,9 @@
     {
       "discriminant": "hero",
       "value": {
-        "badge": "Premium Marketing Solutions",
-        "title": "Local Advertising and Digital Marketing Pros in Palm Coast, FL",
-        "subtitle": "Helping Palm Coast Businesses Get Noticed, On Screens and Online",
+        "badge": "Palm Coast, Florida",
+        "title": "Digital Marketing & Advertising Partners in Palm Coast, FL",
+        "subtitle": "Fast websites, Google Business Profile and paid ads for Palm Coast and Flagler County businesses in a growing, competitive local market.",
         "buttonText": "Contact Our Advertising Experts",
         "buttonHref": "/contact-us",
         "image": "/images/palm-coast.avif",
@@ -100,6 +100,87 @@
       }
     },
     {
+      "discriminant": "linkPills",
+      "value": {
+        "title": "Our Services in Palm Coast",
+        "icon": "tabler:briefcase",
+        "links": [
+          {
+            "icon": "palette",
+            "title": "Website Design",
+            "href": "/solutions/foundational/website-design"
+          },
+          {
+            "icon": "google",
+            "title": "Google Business Profile",
+            "href": "/solutions/foundational/google-business-profile"
+          },
+          {
+            "icon": "share",
+            "title": "Social Media Management",
+            "href": "/solutions/foundational/social-media-management"
+          },
+          {
+            "icon": "tools",
+            "title": "Design Services",
+            "href": "/solutions/foundational/design-services"
+          },
+          {
+            "icon": "target",
+            "title": "Pay-Per-Click (PPC)",
+            "href": "/solutions/lead-gen/pay-per-click"
+          },
+          {
+            "icon": "share2",
+            "title": "Social Media Ads",
+            "href": "/solutions/lead-gen/social-media-advertising"
+          },
+          {
+            "icon": "tv",
+            "title": "Connected TV (OTT Ads)",
+            "href": "/solutions/branding-awareness/connected-tv"
+          },
+          {
+            "icon": "target",
+            "title": "Display & Geofencing",
+            "href": "/solutions/branding-awareness/display-geofencing"
+          },
+          {
+            "icon": "music",
+            "title": "Streaming Audio",
+            "href": "/solutions/branding-awareness/streaming-audio"
+          },
+          {
+            "icon": "tv",
+            "title": "Indoor Billboard Advertising",
+            "href": "/indoor-billboards/screen-advertising"
+          }
+        ],
+        "description": "Everything we offer Palm Coast businesses, in one place.",
+        "moreTitle": "Also serving",
+        "moreLinks": [
+          {
+            "title": "St. Augustine",
+            "href": "/locations/st-augustine",
+            "image": "/images/st-augustine.avif"
+          },
+          {
+            "title": "Jacksonville",
+            "href": "/locations/jacksonville",
+            "image": "/images/jacksonville.avif"
+          },
+          {
+            "title": "Daytona Beach",
+            "href": "/locations/daytona",
+            "image": "/images/daytona.avif"
+          }
+        ],
+        "collapsible": true,
+        "collapseLabel": "Browse all services for Palm Coast businesses",
+        "groups": []
+      }
+    },
+    {
       "discriminant": "faq",
       "value": {
         "badge": "FAQs",
@@ -118,15 +199,6 @@
             "answer": "Every business has different needs. Contact us for a free consultation and personalized quote."
           }
         ]
-      }
-    },
-    {
-      "discriminant": "locations",
-      "value": {
-        "badge": "Service Areas",
-        "title": "Serving Palm Coast and Surrounding Areas",
-        "variant": "overlay",
-        "locations": []
       }
     },
     {

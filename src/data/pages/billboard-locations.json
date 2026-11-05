@@ -12,7 +12,8 @@
         "subtitle": "Check out where you could be seen in the community with our screen advertising network.",
         "buttonText": "Start Advertising",
         "buttonHref": "/indoor-billboards/screen-advertising",
-        "image": "/images/hero-locations.avif"
+        "image": "/images/home-venue-la-amapola.avif",
+        "imageAlt": "Diners at La Amapola Cafe with a digital screen above the counter"
       }
     },
     {
@@ -40,7 +41,7 @@
             "image": "/images/palm-coast.avif"
           },
           {
-            "name": "Daytona",
+            "name": "Daytona Beach",
             "href": "/locations/daytona",
             "image": "/images/daytona.avif"
           }
@@ -97,7 +98,7 @@
     }
   ],
   "metadata": {
-    "title": "Indoor Billboard Locations in {city} | {business}",
+    "title": "Indoor Billboard Locations | {business}",
     "description": "See where your ads could appear across our indoor digital billboard network in {city}, including high-traffic restaurants, bars, gyms, & venues.",
     "keywords": "indoor billboard locations {city}, digital signage locations {city}, screen advertising venues {city}, billboard network locations, {city} advertising venues, high traffic advertising locations"
   }

@@ -16,6 +16,37 @@
       }
     },
     {
+      "discriminant": "features",
+      "value": {
+        "title": "Find the Right Service",
+        "description": "Our services are grouped by what they do for your business.",
+        "columns": 2,
+        "variant": "default",
+        "features": [
+          {
+            "icon": "building-store",
+            "title": "Foundational",
+            "description": "The base of your online presence: <strong><a href='/solutions/foundational/website-design' class='content-link'>website design</a></strong>, <strong><a href='/solutions/foundational/google-business-profile' class='content-link'>Google Business Profile</a></strong>, <strong><a href='/solutions/foundational/social-media-management' class='content-link'>social media management</a></strong> and <strong><a href='/solutions/foundational/design-services' class='content-link'>design services</a></strong>."
+          },
+          {
+            "icon": "target",
+            "title": "Lead Generation",
+            "description": "Reach people who are ready to act with <strong><a href='/solutions/lead-gen/pay-per-click' class='content-link'>pay-per-click advertising</a></strong> and <strong><a href='/solutions/lead-gen/social-media-advertising' class='content-link'>social media ads</a></strong>."
+          },
+          {
+            "icon": "tv",
+            "title": "Branding & Awareness",
+            "description": "Keep your brand in front of your audience with <strong><a href='/solutions/branding-awareness/connected-tv' class='content-link'>connected TV</a></strong>, <strong><a href='/solutions/branding-awareness/display-geofencing' class='content-link'>display and geofencing ads</a></strong> and <strong><a href='/solutions/branding-awareness/streaming-audio' class='content-link'>streaming audio</a></strong>."
+          },
+          {
+            "icon": "map-pin",
+            "title": "Indoor Billboards",
+            "description": "Show your motion ad on hyper-local screens with <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>indoor billboard advertising</a></strong> across <strong><a href='/indoor-billboards/locations' class='content-link'>our venue locations</a></strong>."
+          }
+        ]
+      }
+    },
+    {
       "discriminant": "valueCards",
       "value": {
         "title": "A Digital Marketing Powerhouse",
@@ -106,17 +137,6 @@
             "description": "Our skilled designers transform your vision into exceptional <strong><a href='/solutions/foundational/design-services' class='content-link'>graphic design</a></strong>, from logos and rebrands to captivating flyers, shaping your brand identity and marketing."
           }
         ]
-      }
-    },
-    {
-      "discriminant": "locations",
-      "value": {
-        "badge": "Service Areas",
-        "title": "We Put Local Brands on the Map",
-        "description": "Our <strong><a href='/indoor-billboards/locations' class='content-link'>network</a></strong> spans across {city}'s most popular neighborhoods and venues",
-        "variant": "full",
-        "mapUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
-        "locations": []
       }
     }
   ],

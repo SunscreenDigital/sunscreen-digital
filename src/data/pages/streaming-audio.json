@@ -143,6 +143,79 @@
       }
     },
     {
+      "discriminant": "linkPills",
+      "value": {
+        "title": "Related Services",
+        "icon": "tabler:link",
+        "links": [
+          {
+            "icon": "tv",
+            "title": "Connected TV (OTT Ads)",
+            "href": "/solutions/branding-awareness/connected-tv"
+          },
+          {
+            "icon": "target",
+            "title": "Display & Geofencing",
+            "href": "/solutions/branding-awareness/display-geofencing"
+          }
+        ],
+        "description": "More branding & awareness services from {business}.",
+        "collapseLabel": "Browse all services",
+        "groups": [
+          {
+            "title": "Foundational",
+            "links": [
+              {
+                "icon": "palette",
+                "title": "Website Design",
+                "href": "/solutions/foundational/website-design"
+              },
+              {
+                "icon": "google",
+                "title": "Google Business Profile",
+                "href": "/solutions/foundational/google-business-profile"
+              },
+              {
+                "icon": "share",
+                "title": "Social Media Management",
+                "href": "/solutions/foundational/social-media-management"
+              },
+              {
+                "icon": "tools",
+                "title": "Design Services",
+                "href": "/solutions/foundational/design-services"
+              }
+            ]
+          },
+          {
+            "title": "Lead Generation",
+            "links": [
+              {
+                "icon": "target",
+                "title": "Pay-Per-Click (PPC)",
+                "href": "/solutions/lead-gen/pay-per-click"
+              },
+              {
+                "icon": "share2",
+                "title": "Social Media Ads",
+                "href": "/solutions/lead-gen/social-media-advertising"
+              }
+            ]
+          },
+          {
+            "title": "Indoor Billboards",
+            "links": [
+              {
+                "icon": "tv",
+                "title": "Indoor Billboard Advertising",
+                "href": "/indoor-billboards/screen-advertising"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "discriminant": "faq",
       "value": {
         "title": "Streaming Audio Advertising FAQs",
@@ -161,17 +234,6 @@
             "answer": "We handle complete audio ad production including strategy consultation, scriptwriting, professional voice talent selection and recording, sound design, music licensing, and final mixing. You'll review and approve everything before launch. Production typically takes 7-10 business days from concept to final delivery."
           }
         ]
-      }
-    },
-    {
-      "discriminant": "locations",
-      "value": {
-        "badge": "Service Areas",
-        "title": "We Put Local Brands on the Map",
-        "description": "Our <strong><a href='/indoor-billboards/locations' class='content-link'>network</a></strong> spans across {city}'s most popular neighborhoods and venues",
-        "variant": "full",
-        "mapUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
-        "locations": []
       }
     }
   ],

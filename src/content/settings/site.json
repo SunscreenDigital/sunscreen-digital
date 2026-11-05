@@ -13,6 +13,7 @@
     "address": "701 Market St Ste 111 Office E, St. Augustine, FL 32095",
     "fullAddress": "701 Market St Ste 111 Office E, St. Augustine, Florida 32095",
     "displayFullAddress": "701 Market St Ste 111, St. Augustine, Florida 32095",
+    "serviceAreas": ["St. Augustine", "Jacksonville", "Palm Coast", "Daytona Beach"],
     "latitude": 30.0252064,
     "longitude": -81.3873481,
     "mapUrl": "https://maps.app.goo.gl/VtwUn9DMAaGhDGQq5",
@@ -26,7 +27,7 @@
     }
   ],
   "contact": {
-    "email": "brian@sunscreendigital.com",
+    "email": "info@sunscreendigital.com",
     "phone": "9043737234",
     "phoneFormatted": "(904) 373-7234"
   },
@@ -47,12 +48,13 @@
     "instagram": "https://www.instagram.com/sunscreendigital/",
     "linkedin": "https://www.linkedin.com/company/sunscreendigital/about/",
     "youtube": "",
+    "google": "https://www.google.com/search?kgmid=/g/11ykzbz86s&q=Sunscreen+Digital",
     "twitter": ""
   },
   "seo": {
     "siteName": "Sunscreen Digital",
     "defaultTitle": "Sunscreen Digital | Digital Marketing in St. Augustine, FL",
-    "defaultDescription": "Family-owned digital marketing and advertising agency in St. Augustine, Florida, serving St. Augustine, Jacksonville, Palm Coast and Daytona.",
+    "defaultDescription": "Family-owned digital marketing and advertising agency in St. Augustine, Florida, serving St. Augustine, Jacksonville, Palm Coast and Daytona Beach.",
     "keywords": "digital marketing St. Augustine, advertising agency St. Augustine FL, website design, PPC, social media management",
     "siteUrl": "https://www.sunscreendigital.com",
     "ogImage": "/og-default.jpg",
@@ -235,5 +237,22 @@
         "address": "900c Anastasia Blvd, Saint Augustine, FL 32084"
       }
     ]
-  }
+  },
+  "team": [
+    {
+      "name": "Brian Tropea",
+      "jobTitle": "Founder & Owner",
+      "description": "Founder and owner of Sunscreen Digital in St. Augustine, Florida, with over a decade of experience in sales and business development.",
+      "alumniOf": "Monroe University",
+      "sameAs": ["https://www.linkedin.com/in/brian-tropea-89455b43/"],
+      "image": "/images/about-brian-tropea-owner.avif"
+    },
+    {
+      "name": "Noah Campbell",
+      "jobTitle": "Co-Owner & Digital Advertising Strategist",
+      "description": "Co-owner and digital advertising strategist at Sunscreen Digital, specializing in developing and managing digital advertising campaigns across multiple platforms and industries.",
+      "sameAs": ["https://www.linkedin.com/in/noah-campbell-509317397/"],
+      "image": "/images/team-2.avif"
+    }
+  ]
 }

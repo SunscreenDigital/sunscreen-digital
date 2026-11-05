@@ -153,6 +153,16 @@
       "source": "/social-media-ads/",
       "destination": "/solutions/lead-gen/social-media-advertising",
       "permanent": true
+    },
+    {
+      "source": "/locations",
+      "destination": "/indoor-billboards/locations",
+      "permanent": true
+    },
+    {
+      "source": "/locations/",
+      "destination": "/indoor-billboards/locations",
+      "permanent": true
     }
   ]
 }

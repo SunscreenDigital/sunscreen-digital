@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "~/config/site";
+import { imgDims } from "~/lib/imageSize";
 
 interface Location {
   name: string;
@@ -49,6 +50,9 @@ const normalizedLocations = source.map((loc) => {
   return { name: l.name, address: l.address, url, external: /^https?:\/\//i.test(url) };
 });
 const hasLocations = normalizedLocations.length > 0;
+const areaDims = Object.fromEntries(
+  await Promise.all(serviceAreas.map(async (a) => [a.image ?? "", await imgDims(a.image)] as const))
+);
 const opensMaps = normalizedLocations.every((l) => l.url.startsWith("https://www.google.com/maps/"));
 ---
 
@@ -217,6 +221,8 @@ const opensMaps = normalizedLocations.every((l) => l.url.startsWith("https://www
                       <img
                         src={area.image}
                         alt={`${area.name}, Florida`}
+                        width={areaDims[area.image]?.width}
+                        height={areaDims[area.image]?.height}
                         class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                         loading="lazy"
                       />
@@ -241,4 +247,3 @@ const opensMaps = normalizedLocations.every((l) => l.url.startsWith("https://www
     }
   </div>
 </section>
-

@@ -201,6 +201,79 @@
       }
     },
     {
+      "discriminant": "linkPills",
+      "value": {
+        "title": "Related Services",
+        "icon": "tabler:link",
+        "links": [
+          {
+            "icon": "target",
+            "title": "Display & Geofencing",
+            "href": "/solutions/branding-awareness/display-geofencing"
+          },
+          {
+            "icon": "music",
+            "title": "Streaming Audio",
+            "href": "/solutions/branding-awareness/streaming-audio"
+          }
+        ],
+        "description": "More branding & awareness services from {business}.",
+        "collapseLabel": "Browse all services",
+        "groups": [
+          {
+            "title": "Foundational",
+            "links": [
+              {
+                "icon": "palette",
+                "title": "Website Design",
+                "href": "/solutions/foundational/website-design"
+              },
+              {
+                "icon": "google",
+                "title": "Google Business Profile",
+                "href": "/solutions/foundational/google-business-profile"
+              },
+              {
+                "icon": "share",
+                "title": "Social Media Management",
+                "href": "/solutions/foundational/social-media-management"
+              },
+              {
+                "icon": "tools",
+                "title": "Design Services",
+                "href": "/solutions/foundational/design-services"
+              }
+            ]
+          },
+          {
+            "title": "Lead Generation",
+            "links": [
+              {
+                "icon": "target",
+                "title": "Pay-Per-Click (PPC)",
+                "href": "/solutions/lead-gen/pay-per-click"
+              },
+              {
+                "icon": "share2",
+                "title": "Social Media Ads",
+                "href": "/solutions/lead-gen/social-media-advertising"
+              }
+            ]
+          },
+          {
+            "title": "Indoor Billboards",
+            "links": [
+              {
+                "icon": "tv",
+                "title": "Indoor Billboard Advertising",
+                "href": "/indoor-billboards/screen-advertising"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "discriminant": "faq",
       "value": {
         "title": "Connected TV Advertising FAQs",
@@ -219,17 +292,6 @@
             "answer": "Your ads can appear on major streaming platforms like Hulu, Peacock, Paramount+, Pluto TV, and more, as well as across devices like Roku, Fire TV, Apple TV, and smart TVs."
           }
         ]
-      }
-    },
-    {
-      "discriminant": "locations",
-      "value": {
-        "badge": "Service Areas",
-        "title": "We Put Local Brands on the Map",
-        "description": "Our <strong><a href='/indoor-billboards/locations' class='content-link'>network</a></strong> spans across {city}'s most popular neighborhoods and venues",
-        "variant": "full",
-        "mapUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
-        "locations": []
       }
     }
   ],

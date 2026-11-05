@@ -242,7 +242,7 @@ const logoSrcSet = await imgSrcSet(siteConfig.logo.src);
 }
 
 <script is:inline>
-  document.addEventListener("astro:page-load", function () {
+  function bootPopup() {
     function showPopup() {
       const popup = document.getElementById("popup-modal");
       if (!popup) return;
@@ -269,7 +269,8 @@ const logoSrcSet = await imgSrcSet(siteConfig.logo.src);
 
     function initPopup() {
       const popup = document.getElementById("popup-modal");
-      if (!popup) return;
+      if (!popup || popup.dataset.bound) return;
+      popup.dataset.bound = "1";
 
       const showOnce = popup.getAttribute("data-show-once") === "true";
       const storageKey = "popup-shown";
@@ -328,7 +329,16 @@ const logoSrcSet = await imgSrcSet(siteConfig.logo.src);
     }
 
     initPopup();
-  });
+  }
+
+  // Start as soon as the page is ready: the site no longer uses the Astro client router, so
+  // "astro:page-load" never fires. The router event stays as a fallback; the bound flag stops double setup.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootPopup);
+  } else {
+    bootPopup();
+  }
+  document.addEventListener("astro:page-load", bootPopup);
 </script>
 
 <style>

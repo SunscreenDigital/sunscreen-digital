@@ -6,7 +6,6 @@
 // from the URL path.
 import PageLayout from "~/layouts/PageLayout.astro";
 import CaseStudiesGrid from "~/components/sections/CaseStudiesGrid.astro";
-import MapSection from "~/components/sections/MapSection.astro";
 import FAQs from "~/components/sections/FAQs.astro";
 import { listCaseStudies, getCategories } from "~/lib/case-studies";
 import { faqSchema } from "~/lib/schemas";
@@ -60,13 +59,6 @@ const metadata = {
     description="Real results from real local businesses."
   />
 
-  <MapSection
-    eyebrow="Where We Work"
-    title="Our Coverage Area"
-    description="Explore the locations where we help local businesses grow."
-    mapUrl="https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F"
-    background="gradient"
-  />
 
   <FAQs
     title="Frequently Asked Questions"

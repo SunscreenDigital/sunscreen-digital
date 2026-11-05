@@ -21,6 +21,7 @@ interface Props {
   imageAlt?: string;
   /** Show the one-sentence "who we are / what we offer" line under the subtitle. */
   showIntro?: boolean;
+  intro?: string;
   background?: string;
   actions?: Action[];
 }
@@ -37,7 +38,8 @@ const {
   secondaryCtaLink,
   image,
   imageAlt,
-  showIntro = true,
+  showIntro = false,
+  intro,
   actions = [],
 } = Astro.props;
 
@@ -85,11 +87,11 @@ const srcset = await imgSrcSet(image);
         }
 
         {
-          showIntro && siteConfig.business.intro && (
+          showIntro && (intro || siteConfig.business.intro) && (
             <p
               class={`text-sm md:text-base leading-relaxed text-primary-dark/75 -mt-4 mb-8 ${!image ? "max-w-3xl mx-auto" : ""}`}
             >
-              {siteConfig.business.intro}
+              {intro || siteConfig.business.intro}
             </p>
           )
         }

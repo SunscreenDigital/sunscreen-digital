@@ -1,16 +1,16 @@
 {
   "navOrder": 3,
   "title": "Daytona Beach, FL Digital Marketing | Websites, PPC & Geofencing",
-  "city": "Daytona",
+  "city": "Daytona Beach",
   "description": "Daytona Beach digital marketing for local businesses: website design, local SEO, Google Business Profile, PPC, social media and geofencing for event and tourist traffic.",
-  "keywords": "digital marketing Daytona Beach FL, Daytona marketing agency, website design Daytona Beach, Daytona PPC, geofencing Daytona Beach, Daytona social media management, local SEO Daytona Beach",
+  "keywords": "digital marketing Daytona Beach FL, Daytona Beach marketing agency, website design Daytona Beach, Daytona Beach PPC, geofencing Daytona Beach, Daytona Beach social media management, local SEO Daytona Beach",
   "sections": [
     {
       "discriminant": "hero",
       "value": {
-        "badge": "Premium Marketing Solutions",
-        "title": "Local Advertising and Digital Marketing Pros in Daytona, FL",
-        "subtitle": "Helping Daytona Businesses Get Noticed, On Screens and Online",
+        "badge": "Daytona Beach, Florida",
+        "title": "Digital Marketing for Daytona Beach, FL Businesses",
+        "subtitle": "Geofencing, Google Business Profile, paid ads and websites that reach both event crowds and year-round Daytona Beach customers.",
         "buttonText": "Contact Our Advertising Experts",
         "buttonHref": "/contact-us",
         "image": "/images/daytona.avif",
@@ -20,8 +20,8 @@
     {
       "discriminant": "content",
       "value": {
-        "title": "Capture Daytona's Crowds All Year",
-        "description": "Daytona is known for the Daytona 500, Bike Week and its famous beach, bringing seasonal crowds on top of a steady year-round community.<br><br>We help Daytona businesses win both with <a href='/solutions/branding-awareness/display-geofencing' class='content-link'>geofencing</a> around the Speedway and the beachside, <a href='/solutions/foundational/google-business-profile' class='content-link'>Google Business Profile optimization</a>, <a href='/solutions/lead-gen/pay-per-click' class='content-link'>pay-per-click advertising</a>, <a href='/solutions/foundational/social-media-management' class='content-link'>social media management</a> and a <a href='/solutions/foundational/website-design' class='content-link'>website design</a> that converts on phones.",
+        "title": "Capture Daytona Beach's Crowds All Year",
+        "description": "Daytona Beach is known for the Daytona 500, Bike Week and its famous beach, bringing seasonal crowds on top of a steady year-round community.<br><br>We help Daytona Beach businesses win both with <a href='/solutions/branding-awareness/display-geofencing' class='content-link'>geofencing</a> around the Speedway and the beachside, <a href='/solutions/foundational/google-business-profile' class='content-link'>Google Business Profile optimization</a>, <a href='/solutions/lead-gen/pay-per-click' class='content-link'>pay-per-click advertising</a>, <a href='/solutions/foundational/social-media-management' class='content-link'>social media management</a> and a <a href='/solutions/foundational/website-design' class='content-link'>website design</a> that converts on phones.",
         "image": "/images/daytona-2.avif",
         "imageAlt": "Wooden pier stretching over the beach in Daytona Beach, Florida",
         "imagePosition": "right",
@@ -39,7 +39,7 @@
       "discriminant": "features",
       "value": {
         "badge": "Why Choose Us",
-        "title": "Digital Marketing Experts Serving Daytona",
+        "title": "Digital Marketing Experts Serving Daytona Beach",
         "columns": 4,
         "features": [
           {
@@ -69,7 +69,7 @@
       "discriminant": "valueCards",
       "value": {
         "badge": "Our Process",
-        "title": "How We Work With Daytona Businesses",
+        "title": "How We Work With Daytona Beach Businesses",
         "variant": "cards",
         "cards": [
           {
@@ -100,14 +100,95 @@
       }
     },
     {
+      "discriminant": "linkPills",
+      "value": {
+        "title": "Our Services in Daytona Beach",
+        "icon": "tabler:briefcase",
+        "links": [
+          {
+            "icon": "palette",
+            "title": "Website Design",
+            "href": "/solutions/foundational/website-design"
+          },
+          {
+            "icon": "google",
+            "title": "Google Business Profile",
+            "href": "/solutions/foundational/google-business-profile"
+          },
+          {
+            "icon": "share",
+            "title": "Social Media Management",
+            "href": "/solutions/foundational/social-media-management"
+          },
+          {
+            "icon": "tools",
+            "title": "Design Services",
+            "href": "/solutions/foundational/design-services"
+          },
+          {
+            "icon": "target",
+            "title": "Pay-Per-Click (PPC)",
+            "href": "/solutions/lead-gen/pay-per-click"
+          },
+          {
+            "icon": "share2",
+            "title": "Social Media Ads",
+            "href": "/solutions/lead-gen/social-media-advertising"
+          },
+          {
+            "icon": "tv",
+            "title": "Connected TV (OTT Ads)",
+            "href": "/solutions/branding-awareness/connected-tv"
+          },
+          {
+            "icon": "target",
+            "title": "Display & Geofencing",
+            "href": "/solutions/branding-awareness/display-geofencing"
+          },
+          {
+            "icon": "music",
+            "title": "Streaming Audio",
+            "href": "/solutions/branding-awareness/streaming-audio"
+          },
+          {
+            "icon": "tv",
+            "title": "Indoor Billboard Advertising",
+            "href": "/indoor-billboards/screen-advertising"
+          }
+        ],
+        "description": "Everything we offer Daytona Beach businesses, in one place.",
+        "moreTitle": "Also serving",
+        "moreLinks": [
+          {
+            "title": "St. Augustine",
+            "href": "/locations/st-augustine",
+            "image": "/images/st-augustine.avif"
+          },
+          {
+            "title": "Jacksonville",
+            "href": "/locations/jacksonville",
+            "image": "/images/jacksonville.avif"
+          },
+          {
+            "title": "Palm Coast",
+            "href": "/locations/palm-coast",
+            "image": "/images/palm-coast.avif"
+          }
+        ],
+        "collapsible": true,
+        "collapseLabel": "Browse all services for Daytona Beach businesses",
+        "groups": []
+      }
+    },
+    {
       "discriminant": "faq",
       "value": {
         "badge": "FAQs",
         "title": "Common Questions About Our Services",
         "faqs": [
           {
-            "question": "Do you only work with businesses in Daytona?",
-            "answer": "While we specialize in serving Daytona businesses, we work with clients throughout Northeast Florida."
+            "question": "Do you only work with businesses in Daytona Beach?",
+            "answer": "While we specialize in serving Daytona Beach businesses, we work with clients throughout Northeast Florida."
           },
           {
             "question": "What types of businesses do you work with?",
@@ -121,20 +202,11 @@
       }
     },
     {
-      "discriminant": "locations",
-      "value": {
-        "badge": "Service Areas",
-        "title": "Serving Daytona and Surrounding Areas",
-        "variant": "overlay",
-        "locations": []
-      }
-    },
-    {
       "discriminant": "cta",
       "value": {
         "variant": "banner",
-        "title": "Ready to reach Daytona customers?",
-        "description": "Contact us today for a free consultation about Daytona advertising opportunities.",
+        "title": "Ready to reach Daytona Beach customers?",
+        "description": "Contact us today for a free consultation about Daytona Beach advertising opportunities.",
         "buttonText": "Get Free Quote",
         "buttonHref": "/contact-us",
         "image": "/images/daytona.avif",
@@ -145,6 +217,6 @@
   "metadata": {
     "title": "Digital Marketing in Daytona Beach, FL | {business}",
     "description": "Daytona Beach digital marketing for local businesses: website design, local SEO, Google Business Profile, PPC, social media and geofencing.",
-    "keywords": "digital marketing Daytona Beach FL, Daytona marketing agency, website design Daytona Beach, Daytona PPC, geofencing Daytona Beach, Daytona social media management, local SEO Daytona Beach"
+    "keywords": "digital marketing Daytona Beach FL, Daytona Beach marketing agency, website design Daytona Beach, Daytona Beach PPC, geofencing Daytona Beach, Daytona Beach social media management, local SEO Daytona Beach"
   }
 }

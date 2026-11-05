@@ -47,7 +47,7 @@
           {
             "icon": "world",
             "title": "Dedicated Specialist",
-            "description": "A dedicated specialist will work alongside you to make sure your Google Business Profile is up to date and optimized. With regular report calls, you'll be looped into the important information."
+            "description": "A dedicated specialist will work alongside you to make sure your Google Business Profile is up to date and optimized. With regular reporting calls, you'll be looped into the important information."
           },
           {
             "icon": "search",
@@ -142,6 +142,79 @@
       }
     },
     {
+      "discriminant": "linkPills",
+      "value": {
+        "title": "Related Services",
+        "icon": "tabler:link",
+        "links": [
+          {
+            "icon": "palette",
+            "title": "Website Design",
+            "href": "/solutions/foundational/website-design"
+          },
+          {
+            "icon": "share",
+            "title": "Social Media Management",
+            "href": "/solutions/foundational/social-media-management"
+          },
+          {
+            "icon": "tools",
+            "title": "Design Services",
+            "href": "/solutions/foundational/design-services"
+          }
+        ],
+        "description": "More foundational services from {business}.",
+        "collapseLabel": "Browse all services",
+        "groups": [
+          {
+            "title": "Lead Generation",
+            "links": [
+              {
+                "icon": "target",
+                "title": "Pay-Per-Click (PPC)",
+                "href": "/solutions/lead-gen/pay-per-click"
+              },
+              {
+                "icon": "share2",
+                "title": "Social Media Ads",
+                "href": "/solutions/lead-gen/social-media-advertising"
+              }
+            ]
+          },
+          {
+            "title": "Branding & Awareness",
+            "links": [
+              {
+                "icon": "tv",
+                "title": "Connected TV (OTT Ads)",
+                "href": "/solutions/branding-awareness/connected-tv"
+              },
+              {
+                "icon": "target",
+                "title": "Display & Geofencing",
+                "href": "/solutions/branding-awareness/display-geofencing"
+              },
+              {
+                "icon": "music",
+                "title": "Streaming Audio",
+                "href": "/solutions/branding-awareness/streaming-audio"
+              }
+            ]
+          },
+          {
+            "title": "Indoor Billboards",
+            "links": [
+              {
+                "icon": "tv",
+                "title": "Indoor Billboard Advertising",
+                "href": "/indoor-billboards/screen-advertising"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "discriminant": "faq",
       "value": {
         "title": "Common Questions About Google Business Profile",
@@ -164,17 +237,6 @@
             "answer": "We help you implement review generation strategies and respond professionally to all reviews. Want to drive more customers to leave reviews? Our <strong><a href='/solutions/foundational/social-media-management' class='content-link'>social media management</a></strong> and <strong><a href='/solutions/lead-gen/pay-per-click' class='content-link'>PPC campaigns</a></strong> can drive more engaged customers to your business."
           }
         ]
-      }
-    },
-    {
-      "discriminant": "locations",
-      "value": {
-        "badge": "Service Areas",
-        "title": "We Put Local Brands on the Map",
-        "description": "Our <strong><a href='/indoor-billboards/locations' class='content-link'>network</a></strong> spans across {city}'s most popular neighborhoods and venues",
-        "variant": "full",
-        "mapUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
-        "locations": []
       }
     }
   ],

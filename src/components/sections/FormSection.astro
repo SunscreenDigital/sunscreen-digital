@@ -727,6 +727,8 @@ const descriptionColorClasses = {
           },
           "error-callback": () => {
             token = "";
+            showError("The spam check couldn't load on this page. Please refresh and try again, or contact us by phone or email.");
+            return true;
           },
         });
       } catch {

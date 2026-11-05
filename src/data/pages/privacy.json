@@ -2,49 +2,111 @@
   "navOrder": 17,
   "navLabel": "Privacy Policy",
   "title": "Privacy Policy",
-  "description": "Privacy Policy for Sunscreen Digital.",
+  "description": "How {business} collects, uses, and protects your information.",
   "keywords": "privacy policy",
-  "sections": [
-    {
-      "discriminant": "hero",
-      "value": {
-        "badge": "Legal",
-        "title": "Privacy Policy",
-        "subtitle": "Last updated: January 12, 2026",
-        "buttonText": "",
-        "buttonHref": "",
-        "image": "",
-        "imageAlt": "",
-        "showIntro": false
-      }
-    }
-  ],
+  "sections": [],
   "legalSections": [
     {
-      "title": "1. Information We Collect",
-      "content": "We collect information you provide directly to us, including name, contact information, and business details."
+      "title": "1. Introduction",
+      "content": "{business} (\"we,\" \"us,\" or \"our\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services."
     },
     {
-      "title": "2. How We Use Your Information",
-      "content": "We use the information we collect to provide and improve our services, process transactions, and send promotional communications."
+      "title": "2. Information We Collect",
+      "content": "We may collect the following types of information:",
+      "subsections": [
+        {
+          "title": "Information You Provide",
+          "items": [
+            "Name, email address, and phone number submitted through our contact form",
+            "The message and any business details you choose to share with us",
+            "Information you give us when you call, email, or work with us on a project"
+          ]
+        },
+        {
+          "title": "Automatically Collected Information",
+          "items": [
+            "IP address and device information",
+            "Browser type and version",
+            "Pages visited and time spent on our website",
+            "Referring website addresses",
+            "Cookies and similar technologies"
+          ]
+        }
+      ]
     },
     {
-      "title": "3. Information Sharing",
-      "content": "We do not sell your personal information. We may share your information with service providers who assist in our operations."
+      "title": "3. How We Use Your Information",
+      "content": "We use the information we collect for the following purposes:",
+      "items": [
+        "Responding to your inquiries and providing our marketing services",
+        "Communicating with you about services and updates",
+        "Improving our website and services",
+        "Analyzing usage patterns and trends",
+        "Preventing spam, fraud, and abuse of our website and forms",
+        "Complying with legal obligations"
+      ]
     },
     {
-      "title": "4. Data Security",
-      "content": "We implement appropriate security measures to protect your personal information."
+      "title": "4. Information Sharing and Disclosure",
+      "content": "We do not sell your personal information. We may share your information with:",
+      "items": [
+        "<strong>Service Providers:</strong> Third-party vendors who help us run our website and services, such as website hosting, email delivery, and spam protection",
+        "<strong>Business Partners:</strong> Partners involved in delivering advertising or marketing services you request",
+        "<strong>Legal Requirements:</strong> When required by law or to protect our rights and safety",
+        "<strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets"
+      ]
     },
     {
-      "title": "5. Contact Us",
-      "content": "If you have questions about this Privacy Policy, please contact us."
+      "title": "5. Cookies and Tracking Technologies",
+      "content": "We use cookies and similar technologies to keep our website working and to understand how it is used. Some features, such as embedded maps and videos, are provided by third parties and may set their own cookies. You can control cookie settings through your browser preferences. Disabling cookies may limit certain website functionality."
+    },
+    {
+      "title": "6. Data Security",
+      "content": "We use appropriate technical and organizational measures to protect your personal information. However, no method of transmission over the Internet is 100% secure, and we cannot guarantee absolute security."
+    },
+    {
+      "title": "7. Data Retention",
+      "content": "We keep your personal information for as long as needed to fulfill the purposes described in this Privacy Policy, unless a longer retention period is required by law."
+    },
+    {
+      "title": "8. Your Privacy Rights",
+      "content": "Depending on where you live, you may have the following rights:",
+      "items": [
+        "Access to your personal information",
+        "Correction of inaccurate information",
+        "Deletion of your personal information",
+        "Objection to processing of your information",
+        "Data portability",
+        "Withdrawal of consent"
+      ],
+      "after": "To exercise these rights, please contact us using the information below."
+    },
+    {
+      "title": "9. Third-Party Links",
+      "content": "Our website may contain links to third-party websites, including our social media profiles and map listings. We are not responsible for the privacy practices of these external sites, and we encourage you to review their privacy policies."
+    },
+    {
+      "title": "10. Children's Privacy",
+      "content": "Our services are not directed to individuals under the age of 18, and we do not knowingly collect personal information from children."
+    },
+    {
+      "title": "11. Changes to This Privacy Policy",
+      "content": "We may update this Privacy Policy from time to time. When we do, we will post the new version on this page and update the \"Last updated\" date."
+    },
+    {
+      "title": "12. Contact Us",
+      "content": "If you have any questions about this Privacy Policy or our privacy practices, please contact us:",
+      "items": [
+        "<strong>Email:</strong> <a href='mailto:{email}'>{email}</a>",
+        "<strong>Phone:</strong> <a href='tel:{phone}'>{phoneFormatted}</a>",
+        "<strong>Address:</strong> {address}"
+      ]
     }
   ],
   "metadata": {
-    "title": "Privacy Policy",
+    "title": "Privacy Policy | {business}",
     "description": "Read the {business} Privacy Policy to learn how we collect, use, and protect your personal information when you visit and interact with our website.",
-    "keywords": "privacy policy {business}, personal information collection, data protection, website privacy, user privacy",
-    "noindex": true
-  }
+    "keywords": "privacy policy {business}, personal information collection, data protection, website privacy, user privacy"
+  },
+  "lastUpdated": "October 30, 2026"
 }

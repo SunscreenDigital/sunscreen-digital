@@ -8,7 +8,7 @@
       "discriminant": "hero",
       "value": {
         "badge": "Learn About Our Story",
-        "title": "About Us",
+        "title": "About {business}",
         "subtitle": "{business} - Built for local businesses.",
         "buttonText": "Get In Touch",
         "buttonHref": "/contact-us",
@@ -29,32 +29,63 @@
         "imageFit": "contain",
         "gallery": [
           {
-            "image": "/images/team-1.avif",
-            "alt": "Brian Tropea, Sunscreen Digital",
+            "image": "/images/about-brian-tropea-owner.avif",
+            "alt": "Brian Tropea, Owner of Sunscreen Digital, smiling outdoors in a Sunscreen Digital polo",
             "label": "Brian Tropea, Owner"
           },
           {
-            "image": "/images/team-family.avif",
-            "alt": "The Sunscreen Digital family in St. Augustine"
+            "image": "/images/about-family.avif",
+            "alt": "The Sunscreen Digital family posing together on an outdoor patio"
           },
           {
             "image": "/images/team-2.avif",
-            "alt": "Noah Campbell, Sunscreen Digital"
+            "alt": "Noah Campbell, Co-Owner of Sunscreen Digital",
+            "label": "Noah Campbell, Co-Owner"
           },
           {
             "image": "/images/about-team-duo.avif",
             "alt": "Two members of the Sunscreen Digital team in branded shirts"
           },
           {
-            "image": "/images/about-team-office.avif",
-            "alt": "The Sunscreen Digital team working together at a desk"
+            "image": "/images/about-team-shirt.avif",
+            "alt": "Back of a Sunscreen Digital team shirt reading \"Helping local businesses shine, Est. St. Augustine, FL\""
           },
           {
-            "image": "/images/about-team-night.avif",
-            "alt": "The Sunscreen Digital team after an evening event",
-            "position": "center 30%"
+            "image": "/images/about-team-presenting.avif",
+            "alt": "A Sunscreen Digital team member talking in a meeting room beside a screen showing the Sunscreen Digital website"
           }
         ]
+      }
+    },
+    {
+      "discriminant": "content",
+      "value": {
+        "variant": "two-column",
+        "badge": "Founder & Owner",
+        "title": "Brian Tropea",
+        "description": "Originally from New York, Brian Tropea now proudly calls St. Augustine home with his wife, Stephanie, and their two children, James and Gemma. He holds a Bachelor of Science in Marketing and brings over a decade of experience in sales and business development to Sunscreen Digital.<br><br>Family is at the heart of Brian’s life and business. With Stephanie working alongside him, Sunscreen Digital is a family business built on personal relationships, hard work, and following through. As a husband, father, and business owner, Brian understands that behind every small business is a person or family working toward something meaningful.<br><br>Brian founded Sunscreen Digital to help local businesses get noticed, connect with their community, and grow. He takes a personal approach, getting to know each business and the people behind it.<br><br>Outside of work, you’ll find Brian spending time with Stephanie and the kids, staying active, and enjoying life in the community they’re proud to call home.",
+        "image": "/images/about-brian-tropea-portrait.avif",
+        "imageAlt": "Brian Tropea, Founder and Owner of Sunscreen Digital, smiling outdoors in a Sunscreen Digital polo",
+        "imagePosition": "left",
+        "background": "white",
+        "features": [],
+        "imageFit": "match",
+        "imageObjectPosition": "50% 3%"
+      }
+    },
+    {
+      "discriminant": "content",
+      "value": {
+        "variant": "two-column",
+        "badge": "Co-Owner & Digital Advertising Strategist",
+        "title": "Noah Campbell",
+        "description": "Noah launched his own marketing company during his final year of high school, demonstrating an entrepreneurial drive well beyond his years. After graduating a year early as valedictorian, he focused on growing his business and developing his expertise in digital marketing. He later merged his company with Brian’s, bringing their experience and vision together to build what is now Sunscreen Digital.<br><br>Today, Noah specializes in developing and managing digital advertising campaigns across multiple platforms and industries. With a strong understanding of digital advertising strategies, audience targeting, and campaign optimization, he helps businesses reach the right people, increase visibility, and get more from their marketing investment.",
+        "image": "/images/about-noah-campbell.avif",
+        "imageAlt": "Noah Campbell, Co-Owner and Digital Advertising Strategist at Sunscreen Digital",
+        "imagePosition": "right",
+        "background": "white",
+        "features": [],
+        "imageFit": "cover"
       }
     },
     {
@@ -67,32 +98,27 @@
           {
             "icon": "mappin",
             "title": "Experts in Local Marketing",
-            "description": "Our marketing strategies are finely tuned to reach your specific community. From <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>indoor digital billboards</a></strong> to robust <strong><a href='/solutions' class='content-link'>digital campaigns</a></strong>, we ensure your brand connects with the people who matter most, those in your immediate vicinity who are most likely to become loyal customers.",
-            "image": "/images/local-marketing-experts.avif"
+            "description": "Our marketing strategies are finely tuned to reach your specific community. From <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>indoor digital billboards</a></strong> to robust <strong><a href='/solutions' class='content-link'>digital campaigns</a></strong>, we ensure your brand connects with the people who matter most, those in your immediate vicinity who are most likely to become loyal customers."
           },
           {
             "icon": "users",
             "title": "Community-Based Advertising",
-            "description": "We understand the value of community and tailor our campaigns to resonate with local values and interests. This approach not only boosts your brand's visibility but also fosters a strong, positive relationship with your audience. Explore our <strong><a href='/indoor-billboards/locations' class='content-link'>venue network</a></strong> across {city}.",
-            "image": "/images/community-advertising.avif"
+            "description": "We understand the value of community and tailor our campaigns to resonate with local values and interests. This approach not only boosts your brand's visibility but also fosters a strong, positive relationship with your audience. Explore our <strong><a href='/indoor-billboards/locations' class='content-link'>venue network</a></strong> across {city}."
           },
           {
             "icon": "dollar",
             "title": "Affordability",
-            "description": "We offer cost-effective marketing solutions tailored to your budget, providing exceptional value without compromising on quality or impact.",
-            "image": "/images/affordability.avif"
+            "description": "We offer cost-effective marketing solutions tailored to your budget, providing exceptional value without compromising on quality or impact."
           },
           {
             "icon": "sparkles",
             "title": "Amazing Creative",
-            "description": "Our team excels at creating dynamic, engaging content that stands out. Whether it's eye-catching visuals or compelling messaging, we ensure your advertisements capture and retain the attention of your target audience. From <strong><a href='/solutions/foundational/social-media-management' class='content-link'>social media content</a></strong> to <strong><a href='/solutions/lead-gen/pay-per-click' class='content-link'>PPC campaigns</a></strong>, we deliver results.",
-            "image": "/images/amazing-creative.avif"
+            "description": "Our team excels at creating dynamic, engaging content that stands out. Whether it's eye-catching visuals or compelling messaging, we ensure your advertisements capture and retain the attention of your target audience. From <strong><a href='/solutions/foundational/social-media-management' class='content-link'>social media content</a></strong> to <strong><a href='/solutions/lead-gen/pay-per-click' class='content-link'>PPC campaigns</a></strong>, we deliver results."
           },
           {
             "icon": "award",
             "title": "A Proven Track Record",
-            "description": "We have a history of successful campaigns that drive results. Our clients have seen significant increases in brand awareness, foot traffic, and customer engagement. Our proven strategies are designed to deliver measurable outcomes that contribute to your business growth.",
-            "image": "/images/track-record.avif"
+            "description": "We have a history of successful campaigns that drive results. Our clients have seen significant increases in brand awareness, foot traffic, and customer engagement. Our proven strategies are designed to deliver measurable outcomes that contribute to your business growth."
           }
         ]
       }
@@ -120,31 +146,51 @@
             "position": "center 30%"
           },
           {
-            "image": "/images/about-partner-lot.avif",
-            "alt": "Sunscreen Digital team members standing in a local business lot"
+            "image": "/images/about-partner-workshop.avif",
+            "alt": "Sunscreen Digital meeting with a local business team in their workshop",
+            "position": "60% 50%"
           },
           {
-            "image": "/images/about-partner-neighborhood.avif",
-            "alt": "Sunscreen Digital team member on site in a St. Augustine neighborhood"
+            "image": "/images/about-partner-roofing.avif",
+            "alt": "Sunscreen Digital meeting with a local roofing contractor outdoors",
+            "position": "70% 50%"
           }
         ]
       }
     },
     {
-      "discriminant": "locations",
+      "discriminant": "faq",
       "value": {
-        "badge": "Service Areas",
-        "title": "We Put Local Brands on the Map",
-        "description": "Our <strong><a href='/indoor-billboards/locations' class='content-link'>network</a></strong> spans across {city}'s most popular neighborhoods and venues",
-        "variant": "full",
-        "mapUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
-        "locations": []
+        "badge": "About Us",
+        "title": "Questions About Sunscreen Digital",
+        "faqs": [
+          {
+            "question": "Who owns Sunscreen Digital?",
+            "answer": "Sunscreen Digital is a family-owned business founded by Brian Tropea, with Noah Campbell as co-owner and digital advertising strategist. Brian's wife, Stephanie, works alongside him."
+          },
+          {
+            "question": "Where is Sunscreen Digital based?",
+            "answer": "Our office is at {address}. We serve businesses in <strong><a href='/locations/st-augustine' class='content-link'>St. Augustine</a></strong>, <strong><a href='/locations/jacksonville' class='content-link'>Jacksonville</a></strong>, <strong><a href='/locations/palm-coast' class='content-link'>Palm Coast</a></strong> and <strong><a href='/locations/daytona' class='content-link'>Daytona Beach</a></strong>."
+          },
+          {
+            "question": "What services does Sunscreen Digital offer?",
+            "answer": "We offer <strong><a href='/solutions/foundational/website-design' class='content-link'>website design</a></strong>, <strong><a href='/solutions/foundational/google-business-profile' class='content-link'>SEO and Google Business Profile optimization</a></strong>, <strong><a href='/solutions/foundational/social-media-management' class='content-link'>social media management</a></strong>, photo and video production, <strong><a href='/solutions/lead-gen/pay-per-click' class='content-link'>pay-per-click advertising</a></strong>, <strong><a href='/solutions/branding-awareness/connected-tv' class='content-link'>connected TV</a></strong>, <strong><a href='/solutions/branding-awareness/display-geofencing' class='content-link'>geofencing</a></strong>, <strong><a href='/solutions/foundational/design-services' class='content-link'>design services</a></strong> and <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>indoor digital billboard advertising</a></strong>."
+          },
+          {
+            "question": "Can I see examples of your work?",
+            "answer": "Yes. Our <strong><a href='/about-us/case-studies' class='content-link'>case studies</a></strong> show real results for local businesses."
+          },
+          {
+            "question": "How do I get in touch with Sunscreen Digital?",
+            "answer": "Call {phoneFormatted}, email <a href='mailto:{email}' class='content-link'>{email}</a> or use the <strong><a href='/contact-us' class='content-link'>contact form</a></strong>. We get back to you within 24 hours."
+          }
+        ]
       }
     }
   ],
   "metadata": {
-    "title": "About {business} | Local Business Branding",
-    "description": "Discover how we help businesses stay top of mind where customers eat, work, live, and play through signage and digital marketing.",
-    "keywords": "{city} marketing agency about, marketing company {city}, digital marketing team {city}, {city} advertising agency team, marketing agency story"
+    "title": "About {business} | Family-Owned in {city}",
+    "description": "Meet Brian Tropea and Noah Campbell, the family-owned team behind {business}, helping {city} businesses get noticed online and in person.",
+    "keywords": "{city} marketing agency about, family-owned marketing company {city}, Brian Tropea, Noah Campbell, digital marketing team {city}, {city} advertising agency team"
   }
 }

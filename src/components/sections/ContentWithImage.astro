@@ -154,7 +154,7 @@ const descriptionColorClasses = {
               src={image}
               alt={imageAlt || title}
               srcset={srcset}
-              sizes={srcset ? "(min-width: 1024px) 560px, 100vw" : undefined}
+              sizes={srcset ? "(min-width: 1024px) 560px, calc(100vw - 2rem)" : undefined}
               width={dims?.width}
               height={dims?.height}
               class={imageFit === "contain" ? "w-full h-auto max-h-[420px] object-contain p-8 md:p-12 bg-white" : imageFit === "match" ? "absolute inset-0 h-full w-full object-cover" : "w-full h-auto max-h-[800px] object-cover"}

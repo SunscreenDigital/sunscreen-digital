@@ -70,14 +70,34 @@
       }
     },
     {
-      "discriminant": "locations",
+      "discriminant": "features",
       "value": {
-        "badge": "Service Areas",
-        "title": "We Put Local Brands on the Map",
-        "description": "Our <strong><a href='/indoor-billboards/locations' class='content-link'>network</a></strong> spans across {city}'s most popular neighborhoods and venues",
-        "variant": "full",
-        "mapUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
-        "locations": []
+        "title": "Where We Work",
+        "description": "Visit our St. Augustine office or reach out from anywhere we serve.",
+        "columns": 2,
+        "variant": "default",
+        "features": [
+          {
+            "icon": "map-pin",
+            "title": "Our Office",
+            "description": "{address}"
+          },
+          {
+            "icon": "clock",
+            "title": "Office Hours",
+            "description": "Monday to Friday, 8:00 AM to 5:00 PM."
+          },
+          {
+            "icon": "map",
+            "title": "Areas We Serve",
+            "description": "<strong><a href='/locations/st-augustine' class='content-link'>St. Augustine</a></strong>, <strong><a href='/locations/jacksonville' class='content-link'>Jacksonville</a></strong>, <strong><a href='/locations/palm-coast' class='content-link'>Palm Coast</a></strong> and <strong><a href='/locations/daytona' class='content-link'>Daytona Beach</a></strong>."
+          },
+          {
+            "icon": "mail",
+            "title": "Response Time",
+            "description": "Send us a message with the form and we'll get back to you within 24 hours."
+          }
+        ]
       }
     }
   ],

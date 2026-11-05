@@ -32,7 +32,7 @@
         "variant": "card",
         "title": "Professional Graphic Design for Your Brand",
         "description": "Graphic design services are pivotal in shaping how both your current and prospective customers perceive your brand. Ensure your brand identity aligns with your current business status, whether you're exploring <strong><a href='/solutions/lead-gen/social-media-advertising' class='content-link'>social media ads</a></strong>, <strong><a href='/solutions/branding-awareness/connected-tv' class='content-link'>video content</a></strong>, a <strong><a href='/solutions/foundational/website-design' class='content-link'>new website</a></strong>, or considering rebranding. From offline to online needs and everything in between, we're here to seamlessly manage your design requirements, ensuring a unified brand image across all channels.",
-        "buttonText": "Learn More",
+        "buttonText": "Contact Us to Learn More",
         "buttonHref": "/contact-us"
       }
     },
@@ -160,6 +160,79 @@
       }
     },
     {
+      "discriminant": "linkPills",
+      "value": {
+        "title": "Related Services",
+        "icon": "tabler:link",
+        "links": [
+          {
+            "icon": "palette",
+            "title": "Website Design",
+            "href": "/solutions/foundational/website-design"
+          },
+          {
+            "icon": "google",
+            "title": "Google Business Profile",
+            "href": "/solutions/foundational/google-business-profile"
+          },
+          {
+            "icon": "share",
+            "title": "Social Media Management",
+            "href": "/solutions/foundational/social-media-management"
+          }
+        ],
+        "description": "More foundational services from {business}.",
+        "collapseLabel": "Browse all services",
+        "groups": [
+          {
+            "title": "Lead Generation",
+            "links": [
+              {
+                "icon": "target",
+                "title": "Pay-Per-Click (PPC)",
+                "href": "/solutions/lead-gen/pay-per-click"
+              },
+              {
+                "icon": "share2",
+                "title": "Social Media Ads",
+                "href": "/solutions/lead-gen/social-media-advertising"
+              }
+            ]
+          },
+          {
+            "title": "Branding & Awareness",
+            "links": [
+              {
+                "icon": "tv",
+                "title": "Connected TV (OTT Ads)",
+                "href": "/solutions/branding-awareness/connected-tv"
+              },
+              {
+                "icon": "target",
+                "title": "Display & Geofencing",
+                "href": "/solutions/branding-awareness/display-geofencing"
+              },
+              {
+                "icon": "music",
+                "title": "Streaming Audio",
+                "href": "/solutions/branding-awareness/streaming-audio"
+              }
+            ]
+          },
+          {
+            "title": "Indoor Billboards",
+            "links": [
+              {
+                "icon": "tv",
+                "title": "Indoor Billboard Advertising",
+                "href": "/indoor-billboards/screen-advertising"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "discriminant": "faq",
       "value": {
         "title": "Design Service Common Questions",
@@ -177,17 +250,6 @@
             "answer": "We offer design services year round. From holiday graphics to seasonal menus, we can accommodate your needs for every season."
           }
         ]
-      }
-    },
-    {
-      "discriminant": "locations",
-      "value": {
-        "badge": "Service Areas",
-        "title": "We Put Local Brands on the Map",
-        "description": "Our <strong><a href='/indoor-billboards/locations' class='content-link'>network</a></strong> spans across {city}'s most popular neighborhoods and venues",
-        "variant": "full",
-        "mapUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
-        "locations": []
       }
     }
   ],

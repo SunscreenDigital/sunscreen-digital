@@ -23,26 +23,28 @@ const hoursLine = siteConfig.hours
   })
   .join("");
 
-const body = () => `# ${siteConfig.business.name} - Digital Marketing & Indoor Billboard Advertising
+const teamLine = siteConfig.team.length
+  ? `
 
-> Digital marketing agency specializing in indoor billboard advertising and full-service marketing for ${siteConfig.location.stateFull} businesses.
+Leadership: ${siteConfig.team.map((t) => `${t.name}, ${t.jobTitle}`).join("; ")}.`
+  : "";
+
+const body = () => `# ${siteConfig.business.name} - Digital Marketing, Websites, SEO & Social Media in ${siteConfig.location.city}
+
+> Family-owned digital marketing agency in ${siteConfig.location.city}, ${siteConfig.location.stateFull}: website design, SEO, social media, photo and video production, paid advertising and indoor billboard advertising.
 
 ## About Us
 
-${siteConfig.business.name} is a full-service digital marketing agency based in ${siteConfig.location.city}, ${siteConfig.location.stateFull}. We help local businesses grow through indoor billboard advertising and full-service digital marketing.
+${siteConfig.business.name} is a full-service digital marketing agency based in ${siteConfig.location.city}, ${siteConfig.location.stateFull}. We help local businesses grow through website design, SEO, social media, paid advertising, photo and video production and indoor billboard advertising.${teamLine}
 
 ## Services
-
-### Indoor Billboard Advertising
-- Screen Advertising: Hyper-local digital screens in high-traffic venues — [/indoor-billboards/screen-advertising](${siteConfig.seo.siteUrl}/indoor-billboards/screen-advertising)
-- Venue Network Locations: See where ads appear — [/indoor-billboards/locations](${siteConfig.seo.siteUrl}/indoor-billboards/locations)
-- Become a Venue Partner: Host a billboard in your business — [/indoor-billboards/become-a-venue-partner](${siteConfig.seo.siteUrl}/indoor-billboards/become-a-venue-partner)
 
 ### Foundational Marketing Services
 - Website Design & Development: SEO-friendly, mobile-ready sites — [/solutions/foundational/website-design](${siteConfig.seo.siteUrl}/solutions/foundational/website-design)
 - Google Business Profile Management: Local search optimization — [/solutions/foundational/google-business-profile](${siteConfig.seo.siteUrl}/solutions/foundational/google-business-profile)
 - Social Media Management: Strategic content and engagement — [/solutions/foundational/social-media-management](${siteConfig.seo.siteUrl}/solutions/foundational/social-media-management)
 - Design Services: Professional graphic design — [/solutions/foundational/design-services](${siteConfig.seo.siteUrl}/solutions/foundational/design-services)
+- Photo & Video Production: Photo and video content for websites and social channels — contact us to get started ([/contact-us](${siteConfig.seo.siteUrl}/contact-us))
 
 ### Lead Generation Services
 - Pay-Per-Click Advertising: Google Ads that drive conversions — [/solutions/lead-gen/pay-per-click](${siteConfig.seo.siteUrl}/solutions/lead-gen/pay-per-click)
@@ -52,6 +54,11 @@ ${siteConfig.business.name} is a full-service digital marketing agency based in 
 - Connected TV & OTT Ads: Non-skippable streaming TV ads — [/solutions/branding-awareness/connected-tv](${siteConfig.seo.siteUrl}/solutions/branding-awareness/connected-tv)
 - Display Advertising & Geofencing: Location-targeted digital ads — [/solutions/branding-awareness/display-geofencing](${siteConfig.seo.siteUrl}/solutions/branding-awareness/display-geofencing)
 - Streaming Audio Ads: Podcast and music streaming advertising — [/solutions/branding-awareness/streaming-audio](${siteConfig.seo.siteUrl}/solutions/branding-awareness/streaming-audio)
+
+### Indoor Billboard Advertising
+- Screen Advertising: Hyper-local digital screens in high-traffic venues — [/indoor-billboards/screen-advertising](${siteConfig.seo.siteUrl}/indoor-billboards/screen-advertising)
+- Venue Network Locations: See where ads appear — [/indoor-billboards/locations](${siteConfig.seo.siteUrl}/indoor-billboards/locations)
+- Become a Venue Partner: Host a billboard in your business — [/indoor-billboards/become-a-venue-partner](${siteConfig.seo.siteUrl}/indoor-billboards/become-a-venue-partner)
 
 ## Service Areas
 
@@ -63,7 +70,7 @@ ${locations.map((l) => `- [${l.city}, ${siteConfig.location.state}](${siteConfig
 - [Home](${siteConfig.seo.siteUrl}/) — overview
 - [About Us](${siteConfig.seo.siteUrl}/about-us) — team and approach
 - [All Solutions](${siteConfig.seo.siteUrl}/solutions) — full service catalog
-- [Locations](${siteConfig.seo.siteUrl}/locations) — cities we serve
+- [Locations](${siteConfig.seo.siteUrl}/indoor-billboards/locations) — indoor screen venues and the cities we serve
 - [Case Studies](${siteConfig.seo.siteUrl}/about-us/case-studies) — results for local businesses
 - [Contact](${siteConfig.seo.siteUrl}/contact-us) — request a consultation
 

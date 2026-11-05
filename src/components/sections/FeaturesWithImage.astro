@@ -7,6 +7,7 @@ interface Card {
   description?: string;
   icon?: string;
   image?: string;
+  imageAlt?: string;
   /** How the card image fits its box: "cover" (default, cropped) or "contain" (whole image). */
   imageFit?: "cover" | "contain";
 }
@@ -67,6 +68,9 @@ const getGridCols = (count: number) => {
 };
 
 const gridCols = getGridCols(cards.length);
+// Alt text: the card's own description of the photo, else its title with any markup (e.g. "<br>") removed.
+const altFor = (c: Card) =>
+  c.imageAlt || (c.title || "Feature image").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 const dimsByImage = Object.fromEntries(
   await Promise.all(cards.map(async (c) => [c.image, await imgDims(c.image)] as const))
 );
@@ -151,7 +155,7 @@ const carouselId = `carousel-${Math.random().toString(36).substring(2, 9)}`;
                       <div class={`relative rounded-2xl overflow-hidden mb-6 ${card.imageFit === "contain" ? "bg-neutral" : ""}`}>
                         <img
                           src={card.image}
-                          alt={card.title || "Feature image"}
+                          alt={altFor(card)}
                           width={dimsByImage[card.image ?? ""]?.width}
                           height={dimsByImage[card.image ?? ""]?.height}
                           class={`w-full aspect-[4/3] ${card.imageFit === "contain" ? "object-contain" : "object-cover"}`}
@@ -243,7 +247,7 @@ const carouselId = `carousel-${Math.random().toString(36).substring(2, 9)}`;
                 <div class="relative rounded-2xl overflow-hidden mb-6 shadow-[0_6px_20px_rgba(0,0,0,0.14)] group-hover:shadow-[0_10px_28px_rgba(0,0,0,0.2)] transition-all duration-500">
                   <img
                     src={card.image}
-                    alt={card.title || "Feature image"}
+                    alt={altFor(card)}
                           width={dimsByImage[card.image ?? ""]?.width}
                           height={dimsByImage[card.image ?? ""]?.height}
                     class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"

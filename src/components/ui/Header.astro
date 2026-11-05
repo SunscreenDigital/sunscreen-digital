@@ -51,6 +51,13 @@ const links = navItems.map((item: any) => {
 const actions = [{ text: ctaButton.text, href: ctaButton.href }];
 const logoDims = await imgDims(siteConfig.logo.src);
 const logoSrcSet = await imgSrcSet(siteConfig.logo.src);
+
+// Natural size of every mega-menu thumbnail so the <img> tags reserve their space.
+const thumbs = new Set<string>();
+JSON.stringify(navItems, (k, v) => (k === "thumbnail" && typeof v === "string" && thumbs.add(v), v));
+const thumbDims = Object.fromEntries(
+  await Promise.all([...thumbs].map(async (t) => [t, await imgDims(t)] as const))
+);
 ---
 
 <header
@@ -231,6 +238,8 @@ const logoSrcSet = await imgSrcSet(siteConfig.logo.src);
                                           <img
                                             src={item.thumbnail}
                                             alt={item.title}
+                                            width={thumbDims[item.thumbnail]?.width}
+                                            height={thumbDims[item.thumbnail]?.height}
                                             loading="lazy"
                                             decoding="async"
                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

@@ -2,8 +2,8 @@
   "navOrder": 1,
   "navLabel": "Home",
   "title": "Local Advertising and Digital Marketing Pros in {city}",
-  "description": "Helping Businesses Get Noticed, On Screens and Online. Premium indoor billboard advertising and comprehensive digital marketing solutions for {city} businesses.",
-  "keywords": "{city} marketing agency, digital marketing {city}, indoor billboard advertising, marketing services {city} {state}, best marketing agency {city}, top {city} marketing agency, social media management {city}, website design {city}, PPC advertising {city}, local marketing {city}, {city} advertising agency",
+  "description": "Websites, SEO, social media, photo and video production, paid advertising and indoor billboards to help {city} businesses get noticed.",
+  "keywords": "{city} marketing agency, digital marketing {city}, website design {city}, SEO {city}, social media management {city}, photo and video production {city}, PPC advertising {city}, marketing services {city} {state}, local marketing {city}, {city} advertising agency, indoor billboard advertising",
   "sections": [
     {
       "discriminant": "heroHome",
@@ -21,8 +21,8 @@
             "href": "/solutions/foundational/website-design"
           },
           {
-            "title": "Google Business Profile",
-            "description": "Optimize your local presence and get found by customers searching for your services.",
+            "title": "SEO & Google Business Profile",
+            "description": "Get found on Google Maps and in local search when customers look for your services.",
             "image": "/images/google-business-profile.avif",
             "href": "/solutions/foundational/google-business-profile"
           },
@@ -33,16 +33,22 @@
             "href": "/solutions/foundational/social-media-management"
           },
           {
-            "title": "Indoor Billboard Advertising",
-            "description": "High-impact screen advertising in premium indoor locations.",
-            "image": "/images/indoor-billboard.avif",
-            "href": "/indoor-billboards/screen-advertising"
+            "title": "Photo & Video Production",
+            "description": "Photo and video content for your website and social channels.",
+            "image": "/images/ad-creation.avif",
+            "href": "/contact-us"
           },
           {
             "title": "PPC Advertising",
             "description": "Strategic pay-per-click campaigns that maximize your exposure.",
             "image": "/images/ppc.avif",
             "href": "/solutions/lead-gen/pay-per-click"
+          },
+          {
+            "title": "Design Services",
+            "description": "Professional graphic design and branding services.",
+            "image": "/images/design-services.avif",
+            "href": "/solutions/foundational/design-services"
           },
           {
             "title": "Connected TV Advertising",
@@ -57,10 +63,10 @@
             "href": "/solutions/branding-awareness/display-geofencing"
           },
           {
-            "title": "Design Services",
-            "description": "Professional graphic design and branding services.",
-            "image": "/images/design-services.avif",
-            "href": "/solutions/foundational/design-services"
+            "title": "Indoor Billboard Advertising",
+            "description": "High-impact screen advertising in premium indoor locations.",
+            "image": "/images/home-venue-cold-cow.avif",
+            "href": "/indoor-billboards/screen-advertising"
           }
         ]
       }
@@ -69,15 +75,21 @@
       "discriminant": "featuresWithButton",
       "value": {
         "title": "Local Advertising Solutions for {city} Businesses",
-        "description": "As your trusted {city} marketing pros, our <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>billboard network</a></strong> gives you access to high-traffic locations where your ideal customers spend time. From gyms and restaurants to retail stores and office buildings, we help you get noticed in the moments that matter.",
+        "description": "We're a family-owned {city} agency that helps local businesses get found, get followed and get chosen with <strong><a href='/solutions/foundational/website-design' class='content-link'>website design</a></strong>, SEO, <strong><a href='/solutions/foundational/social-media-management' class='content-link'>social media</a></strong> and photo and video production, backed by paid advertising and our <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>indoor billboard network</a></strong>.",
         "buttonText": "Explore Our Digital Marketing Services",
         "buttonHref": "/solutions",
         "features": [
           {
-            "icon": "tv",
-            "title": "Indoor Billboard Advertising",
-            "description": "High-impact advertising in premium indoor locations across {city}",
-            "href": "/indoor-billboards/screen-advertising"
+            "icon": "palette",
+            "title": "Custom Website Design",
+            "description": "Professional websites that convert visitors into customers",
+            "href": "/solutions/foundational/website-design"
+          },
+          {
+            "icon": "google",
+            "title": "SEO & Local Search",
+            "description": "Get found on Google Maps and in local search",
+            "href": "/solutions/foundational/google-business-profile"
           },
           {
             "icon": "share",
@@ -86,16 +98,10 @@
             "href": "/solutions/foundational/social-media-management"
           },
           {
-            "icon": "palette",
-            "title": "Custom Website Design",
-            "description": "Professional websites that convert visitors into customers",
-            "href": "/solutions/foundational/website-design"
-          },
-          {
-            "icon": "target",
-            "title": "Targeted Lead Generation",
-            "description": "Strategic campaigns that generate quality leads and maximize exposure",
-            "href": "/solutions/lead-gen/pay-per-click"
+            "icon": "video",
+            "title": "Photo & Video Production",
+            "description": "Photo and video content for your website and social channels",
+            "href": "/contact-us"
           }
         ]
       }
@@ -121,14 +127,29 @@
     {
       "discriminant": "content",
       "value": {
+        "variant": "two-column",
+        "badge": "Our Story",
+        "title": "A Family-Owned Business Built to Help {city} Businesses Shine",
+        "description": "Sunscreen Digital was founded with a passion for helping local businesses shine. Originally from New York, our family made the move to the beautiful beaches of St. Augustine, Florida, bringing with us a deep understanding of the fast-paced city and a love for our new coastal community. As a family-owned business, we take pride in building personal relationships with our clients, and offering tailored digital marketing and advertising solutions.",
+        "image": "/images/about-family.avif",
+        "imagePosition": "left",
+        "background": "white",
+        "features": [],
+        "imageFit": "match",
+        "imageAlt": "The Sunscreen Digital family posing together on an outdoor patio"
+      }
+    },
+    {
+      "discriminant": "content",
+      "value": {
         "variant": "image-card",
-        "badge": "Local Advertising That Reaches Your Audience",
-        "title": "{city}'s Premier Venue Partner Network",
+        "badge": "Indoor Billboard Network",
+        "title": "Add Indoor Screen Advertising to Your Mix",
         "description": "Our digital marketing pros have built exclusive partnerships with {city}'s most popular venues and businesses. Our <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>screen network</a></strong> reaches customers when they're relaxed, engaged, and ready to take action, whether they're working out, dining, shopping, or waiting for service.",
         "image": "/images/home-venue-cold-cow.avif",
         "imagePosition": "right",
-        "buttonText": "View Venue Partners",
-        "buttonHref": "/indoor-billboards/become-a-venue-partner",
+        "buttonText": "See How It Works",
+        "buttonHref": "/indoor-billboards/screen-advertising",
         "features": [
           {
             "icon": "target",
@@ -185,6 +206,10 @@
             "text": "Social Media Strategy. Consistent posting and creative to grow your presence."
           },
           {
+            "icon": "video",
+            "text": "Photo & Video Production. Content that shows your business at its best."
+          },
+          {
             "icon": "target",
             "text": "PPC Campaign Management. Targeted ads that drive calls, clicks, and leads."
           }
@@ -214,7 +239,7 @@
       "discriminant": "cta",
       "value": {
         "variant": "bold",
-        "image": "/images/home.avif",
+        "image": "/images/st-augustine-about-banner.avif",
         "title": "Partner with {city}'s Local Advertising & Digital Marketing Pros",
         "description": "Whether you're looking for <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>screen ads</a></strong>, a new <strong><a href='/solutions/foundational/website-design' class='content-link'>website</a></strong>, or a complete digital marketing strategy in {city}, we're here to help. Contact us today for a free consultation and let's discuss how we can grow your business.",
         "buttonText": "Schedule Free Consultation",
@@ -229,16 +254,20 @@
         "variant": "accordion",
         "faqs": [
           {
-            "question": "What is Indoor Digital Signage Advertising?",
-            "answer": "It's the placement of your ads on TV screens located inside high-traffic venues, offering brand visibility where people are already engaged."
+            "question": "What services does Sunscreen Digital offer?",
+            "answer": "We offer <strong><a href='/solutions/foundational/website-design' class='content-link'>website design</a></strong>, <strong><a href='/solutions/foundational/google-business-profile' class='content-link'>SEO and Google Business Profile optimization</a></strong>, <strong><a href='/solutions/foundational/social-media-management' class='content-link'>social media management</a></strong>, photo and video production, <strong><a href='/solutions/lead-gen/pay-per-click' class='content-link'>pay-per-click advertising</a></strong>, <strong><a href='/solutions/branding-awareness/connected-tv' class='content-link'>connected TV</a></strong>, <strong><a href='/solutions/branding-awareness/display-geofencing' class='content-link'>geofencing</a></strong>, <strong><a href='/solutions/foundational/design-services' class='content-link'>design services</a></strong> and <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>indoor digital billboard advertising</a></strong>."
+          },
+          {
+            "question": "Can you help my business rank on Google?",
+            "answer": "Absolutely. We provide <strong><a href='/solutions/foundational/website-design' class='content-link'>SEO services</a></strong>, <strong><a href='/solutions/foundational/google-business-profile' class='content-link'>Google Business setup</a></strong>, and local search strategies to help your business show up when customers are searching for your services in {city}."
           },
           {
             "question": "Do you offer packages that include screens and online ads?",
             "answer": "Yes! We offer bundled packages that combine <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>indoor billboards</a></strong> with digital marketing services like <strong><a href='/solutions/lead-gen/social-media-advertising' class='content-link'>social ads</a></strong>, <strong><a href='/solutions/lead-gen/pay-per-click' class='content-link'>Google Ads</a></strong>, and <strong><a href='/solutions/foundational/website-design' class='content-link'>SEO</a></strong> to maximize your reach both online and offline."
           },
           {
-            "question": "Can you help my business rank on Google?",
-            "answer": "Absolutely. We provide <strong><a href='/solutions/foundational/website-design' class='content-link'>SEO services</a></strong>, <strong><a href='/solutions/foundational/google-business-profile' class='content-link'>Google Business setup</a></strong>, and local search strategies to help your business show up when customers are searching for your services in {city}."
+            "question": "What is Indoor Digital Signage Advertising?",
+            "answer": "It's the placement of your ads on TV screens located inside high-traffic venues, offering brand visibility where people are already engaged."
           }
         ]
       }
@@ -256,8 +285,8 @@
     }
   ],
   "metadata": {
-    "title": "{city} Digital Signage & Marketing | {business}",
-    "description": "We connect businesses in {city} through digital signage, PPC, social media, SEO, and website design to keep brands visible and top of mind.",
-    "keywords": "{city} marketing agency, digital marketing {city}, indoor billboard advertising, marketing services {city} {state}, best marketing agency {city}, top {city} marketing agency, social media management {city}, website design {city}, PPC advertising {city}, local marketing {city}, {city} advertising agency"
+    "title": "{city} Digital Marketing | {business}",
+    "description": "We help businesses in {city} get found with website design, SEO, social media, photo and video production, PPC and indoor digital billboards.",
+    "keywords": "{city} marketing agency, digital marketing {city}, website design {city}, SEO {city}, social media management {city}, photo and video production {city}, PPC advertising {city}, marketing services {city} {state}, local marketing {city}, {city} advertising agency, indoor billboard advertising"
   }
 }

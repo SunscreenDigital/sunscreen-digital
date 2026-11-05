@@ -69,7 +69,11 @@ export function organizationSchema() {
     }),
     // only emitted when a real value is set in site.json (seo.priceRange)
     ...(siteConfig.seo.priceRange && { priceRange: siteConfig.seo.priceRange }),
-    areaServed: { "@type": "City", name: siteConfig.location.city },
+    areaServed: (siteConfig.location.serviceAreas.length ? siteConfig.location.serviceAreas : [siteConfig.location.city]).map((name) => ({
+      "@type": "City",
+      name,
+    })),
+    ...(siteConfig.team[0] && { founder: { "@id": personId(siteConfig.team[0].name) } }),
     sameAs,
   };
 }
@@ -113,6 +117,8 @@ export function webPageSchema(opts: {
   description?: string;
   image?: string;
   type?: "WebPage" | "AboutPage" | "ContactPage";
+  datePublished?: string;
+  dateModified?: string;
 }) {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -130,6 +136,8 @@ export function webPageSchema(opts: {
     inLanguage: "en-US",
     publisher: { "@type": "Organization", name: siteConfig.business.name, url: siteUrl },
   };
+  if (opts.datePublished) schema.datePublished = opts.datePublished;
+  if (opts.dateModified) schema.dateModified = opts.dateModified;
   if (opts.image) schema.primaryImageOfPage = { "@type": "ImageObject", url: absoluteImage(opts.image) };
   return schema;
 }
@@ -303,13 +311,20 @@ export function videoSchema(opts: {
 }
 
 // ─── Person (e.g. the owner introduced on the About page) ───────────────────
-export function personSchema(opts: { name: string; jobTitle?: string; image?: string }) {
+const personId = (name: string) => `${siteUrl}#person-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+export function personSchema(opts: { name: string; jobTitle?: string; image?: string; description?: string; alumniOf?: string; sameAs?: string[] }) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": personId(opts.name),
     name: opts.name,
     ...(opts.jobTitle && { jobTitle: opts.jobTitle }),
     ...(opts.image && { image: absoluteImage(opts.image) }),
+    ...(opts.description && { description: opts.description }),
+    ...(opts.alumniOf && { alumniOf: { "@type": "CollegeOrUniversity", name: opts.alumniOf } }),
+    ...(opts.sameAs?.length && { sameAs: opts.sameAs }),
+    url: absoluteUrl("/about-us"),
     worksFor: { "@id": `${siteUrl}#localbusiness` },
   };
 }

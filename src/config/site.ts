@@ -21,7 +21,7 @@ const defaults = {
     fullAddress: "701 Market St Ste 111 Office E, St. Augustine, Florida 32095",
   },
   contact: {
-    email: "brian@sunscreendigital.com",
+    email: "info@sunscreendigital.com",
     phone: "9043737234",
     phoneFormatted: "(904) 373-7234",
   },
@@ -42,6 +42,7 @@ const defaults = {
     linkedin: "",
     twitter: "",
     youtube: "",
+    google: "",
   },
   seo: {
     siteName: "Sunscreen Digital",
@@ -83,6 +84,14 @@ const RESOLVED_SITE_URL =
   "https://example.com";
 
 export const siteConfig = {
+  team: ((siteData as { team?: { name: string; jobTitle: string; image?: string; description?: string; alumniOf?: string; sameAs?: string[] }[] }).team || []) as {
+    name: string;
+    jobTitle: string;
+    image?: string;
+    description?: string;
+    alumniOf?: string;
+    sameAs?: string[];
+  }[],
   business: {
     name: siteData.business?.name || defaults.business.name,
     fullName: siteData.business?.fullName || defaults.business.fullName,
@@ -115,6 +124,7 @@ export const siteConfig = {
     latitude: (siteData.location as { latitude?: number })?.latitude,
     longitude: (siteData.location as { longitude?: number })?.longitude,
     mapUrl: (siteData.location as { mapUrl?: string })?.mapUrl || "",
+    serviceAreas: ((siteData.location as { serviceAreas?: string[] })?.serviceAreas || []) as string[],
     // IANA zone of the business, used for times in form emails
     timeZone: (siteData.location as { timeZone?: string })?.timeZone || "UTC",
   },
@@ -156,6 +166,7 @@ export const siteConfig = {
     linkedin: siteData.social?.linkedin || "",
     twitter: siteData.social?.twitter || "",
     youtube: siteData.social?.youtube || "",
+    google: (siteData.social as { google?: string } | undefined)?.google || "",
   },
 
   seo: {
@@ -235,7 +246,8 @@ export function getLocationText(text: string) {
     .replaceAll("{business}", siteConfig.business.name)
     .replaceAll("{email}", siteConfig.contact.email)
     .replaceAll("{phone}", siteConfig.contact.phone)
-    .replaceAll("{phoneFormatted}", siteConfig.contact.phoneFormatted);
+    .replaceAll("{phoneFormatted}", siteConfig.contact.phoneFormatted)
+    .replaceAll("{address}", siteConfig.location.displayFullAddress);
 }
 
 // Recursively replace tokens in all string values of an object/array

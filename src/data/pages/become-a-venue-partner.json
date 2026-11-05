@@ -12,7 +12,8 @@
         "subtitle": "We all share the same customers, so why not work together?",
         "buttonText": "Get In Touch",
         "buttonHref": "/contact-us",
-        "image": "/images/venue-partner-hero.avif"
+        "image": "/images/home-venue-donovans-dining.avif",
+        "imageAlt": "Guests dining under digital screens at Donovan's Irish Pub"
       }
     },
     {
@@ -21,9 +22,10 @@
         "variant": "two-column",
         "title": "Become A Venue Partner",
         "description": "Our network of indoor digital billboards is located within retail and restaurant venues across your local community. Venue partners enjoy the benefits of discounted <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>screen advertising</a></strong>, cross-network promoting and much more! Check out our current <strong><a href='/indoor-billboards/locations' class='content-link'>network locations</a></strong> to see where your venue could be featured.",
-        "image": "/images/venue-partner-content.avif",
+        "image": "/images/venue-partner-screens-team.avif",
         "imagePosition": "left",
-        "background": "primary-dark"
+        "background": "primary-dark",
+        "imageAlt": "Two Sunscreen Digital team members giving thumbs up inside a venue with several screens showing ads"
       }
     },
     {
@@ -77,19 +79,22 @@
             "icon": "phone",
             "title": "Step 1<br>Contact Us",
             "description": "Reach out to our team to express your interest in becoming a venue partner. We'll discuss your location, foot traffic, and how our indoor billboard network can benefit your business.",
-            "image": "/images/contact-us-man.avif"
+            "image": "/images/client-mighty-dog-roofing-screen.avif",
+            "imageAlt": "A Sunscreen Digital team member talking with a local business owner next to a venue screen"
           },
           {
             "icon": "users",
             "title": "Step 2<br>Setup a Free Consultation",
             "description": "Schedule a complimentary consultation where we'll visit your venue, assess the best placement options, and explain all the benefits of joining our network including cross-promotion opportunities. See how other venues benefit from our <strong><a href='/indoor-billboards/screen-advertising' class='content-link'>screen advertising network</a></strong>.",
-            "image": "/images/free-consultation.avif"
+            "image": "/images/client-vital-bloom-screen.avif",
+            "imageAlt": "A Sunscreen Digital team member with a local business owner at the venue, under a screen showing 904 Nutrition and Vital Bloom ads"
           },
           {
             "icon": "calendar-check",
             "title": "Step 3<br>Approve Your Ad and Installation Date",
             "description": "Review and approve your custom venue ad design, then select a convenient installation date. Our professional team will handle all technical setup, and you'll be live on the network in no time.",
-            "image": "/images/installation-date.avif"
+            "image": "/images/home-venue-donovans-bar.avif",
+            "imageAlt": "A digital screen above the bar at Donovan's Irish Pub"
           }
         ]
       }
@@ -121,6 +126,78 @@
       }
     },
     {
+      "discriminant": "linkPills",
+      "value": {
+        "title": "Keep Exploring",
+        "icon": "tabler:compass",
+        "links": [],
+        "description": "Explore our other marketing services.",
+        "collapseLabel": "Browse all services",
+        "groups": [
+          {
+            "title": "Foundational",
+            "links": [
+              {
+                "icon": "palette",
+                "title": "Website Design",
+                "href": "/solutions/foundational/website-design"
+              },
+              {
+                "icon": "google",
+                "title": "Google Business Profile",
+                "href": "/solutions/foundational/google-business-profile"
+              },
+              {
+                "icon": "share",
+                "title": "Social Media Management",
+                "href": "/solutions/foundational/social-media-management"
+              },
+              {
+                "icon": "tools",
+                "title": "Design Services",
+                "href": "/solutions/foundational/design-services"
+              }
+            ]
+          },
+          {
+            "title": "Lead Generation",
+            "links": [
+              {
+                "icon": "target",
+                "title": "Pay-Per-Click (PPC)",
+                "href": "/solutions/lead-gen/pay-per-click"
+              },
+              {
+                "icon": "share2",
+                "title": "Social Media Ads",
+                "href": "/solutions/lead-gen/social-media-advertising"
+              }
+            ]
+          },
+          {
+            "title": "Branding & Awareness",
+            "links": [
+              {
+                "icon": "tv",
+                "title": "Connected TV (OTT Ads)",
+                "href": "/solutions/branding-awareness/connected-tv"
+              },
+              {
+                "icon": "target",
+                "title": "Display & Geofencing",
+                "href": "/solutions/branding-awareness/display-geofencing"
+              },
+              {
+                "icon": "music",
+                "title": "Streaming Audio",
+                "href": "/solutions/branding-awareness/streaming-audio"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "discriminant": "faq",
       "value": {
         "title": "Venue Partner Common Questions",
@@ -146,17 +223,6 @@
             "answer": "It's as easy as 1-2-3: reach out to our team, schedule a free on-site consultation, then approve your ad design and installation date. You'll be live on the network in no time."
           }
         ]
-      }
-    },
-    {
-      "discriminant": "locations",
-      "value": {
-        "badge": "Service Areas",
-        "title": "We Put Local Brands on the Map",
-        "description": "Our <strong><a href='/indoor-billboards/locations' class='content-link'>network</a></strong> spans across {city}'s most popular neighborhoods and venues",
-        "variant": "full",
-        "mapUrl": "https://www.google.com/maps/d/embed?mid=1edeNOsTurlbWQFuBanytEsulXIE_LX4&ehbc=2E312F",
-        "locations": []
       }
     }
   ],

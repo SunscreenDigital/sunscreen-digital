@@ -29,6 +29,7 @@ import VideoSection from "~/components/sections/VideoSection.astro";
 import ScrollExpandVideo from "~/components/sections/ScrollExpandVideo.astro";
 import PhotoGallery from "~/components/sections/PhotoGallery.astro";
 import NetworksSection from "~/components/sections/NetworksSection.astro";
+import LinkPills from "~/components/sections/LinkPills.astro";
 
 interface RawSection {
   discriminant?: string;
@@ -120,7 +121,8 @@ const mapLocations = (locs: any[] = []) =>
             subtitle={v.subtitle || v.description}
             image={v.image}
             imageAlt={v.imageAlt}
-            showIntro={v.showIntro !== false}
+            showIntro={v.showIntro === true || !!v.intro}
+            intro={v.intro}
             actions={
               (v.buttonText || v.ctaText) && (v.buttonHref || v.ctaLink)
                 ? [
@@ -342,6 +344,22 @@ const mapLocations = (locs: any[] = []) =>
             description={v.description}
             photos={v.photos}
             background={bg(v.background)}
+          />
+        );
+
+      case "linkPills":
+        if ((!v.links || v.links.length === 0) && (!v.groups || v.groups.length === 0)) return null;
+        return (
+          <LinkPills
+            title={v.title}
+            description={v.description}
+            icon={normalizeIcon(v.icon)}
+            links={withIcons(v.links || [])}
+            moreTitle={v.moreTitle}
+            moreLinks={withIcons(v.moreLinks)}
+            collapsible={v.collapsible}
+            groups={(v.groups || []).map((g: any) => ({ ...g, links: withIcons(g.links) }))}
+            collapseLabel={v.collapseLabel}
           />
         );
 
