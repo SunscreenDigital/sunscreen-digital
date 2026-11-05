@@ -98,9 +98,18 @@
 # "Popup Modal" singleton below. Default stays enabled (matches prior behavior).
 # =============================================================================
 
+# Images is first, so it stays the default for every image field. Documents
+# holds the price list PDFs (Pricing Pages collection).
 media:
-  input: public/images
-  output: /images
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+  - name: docs
+    label: Documents
+    input: public/docs
+    output: /docs
+    extensions: [pdf]
 
 settings:
   content:
@@ -903,3 +912,35 @@ content:
               - { name: title, label: Meta Title, type: string, required: false }
               - { name: description, label: Meta Description, type: text, required: false }
               - { name: keywords, label: Keywords, type: text, required: false }
+
+      # Unlisted price list pages (/pricing, /pricing-10), shared with clients by
+      # direct link. The file name is the URL, so new files here need a matching
+      # src/pages/<name>.astro route. They are never indexed, whatever is set here.
+      - name: pricing-pages
+        label: Pricing Pages
+        type: collection
+        path: src/data/pricing
+        format: json
+        filename: "{primary}.json"
+        subfolders: false
+        view:
+          primary: label
+          fields:
+            - label
+            - title
+        fields:
+          - { name: label, label: CMS Label, type: string, required: false, description: "Name in the CMS list only. Not rendered on the site." }
+          - { name: title, label: Heading (H1), type: string, required: true }
+          - { name: subtitle, label: Subtitle, type: string, required: false }
+          - { name: image, label: Price Sheet Image, type: image, required: true, description: "The price sheet as an image (export the PDF page as AVIF, WebP or PNG, about 1800px wide)." }
+          - { name: imageAlt, label: Image Alt Text, type: string, required: false }
+          - { name: pdf, label: Price List PDF, type: file, required: false, options: { media: docs }, description: "Used by the Download PDF and Open PDF buttons. Leave blank to hide the buttons." }
+          - { name: downloadName, label: Downloaded File Name, type: string, required: false, description: "File name the PDF is saved as, e.g. Sunscreen Digital Price List.pdf" }
+          - { name: downloadLabel, label: Download Button Text, type: string, required: false }
+          - { name: openLabel, label: Open Button Text, type: string, required: false }
+          - name: metadata
+            label: SEO Metadata
+            type: object
+            fields:
+              - { name: title, label: Meta Title, type: string, required: false }
+              - { name: description, label: Meta Description, type: text, required: false }

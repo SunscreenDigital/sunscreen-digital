@@ -1,0 +1,15 @@
+{
+  "label": "Discounted pricing (/pricing-10)",
+  "title": "Services & Pricing",
+  "subtitle": "One-time projects and monthly services.",
+  "image": "/images/pricing-10.avif",
+  "imageAlt": "Sunscreen Digital services and pricing sheet listing one-time projects and monthly services",
+  "pdf": "/docs/sunscreen-digital-discounted-price-list.pdf",
+  "downloadName": "Sunscreen Digital Price List.pdf",
+  "downloadLabel": "Download PDF",
+  "openLabel": "Open PDF",
+  "metadata": {
+    "title": "Services & Pricing | Sunscreen Digital",
+    "description": "Sunscreen Digital services and pricing: ads management, Google Business Profile, websites, SEO, social media, photo and video, indoor screen advertising and more."
+  }
+}

@@ -1,24 +1,17 @@
 ---
 import PageLayout from "~/layouts/PageLayout.astro";
 import PriceSheet from "~/components/sections/PriceSheet.astro";
+import { localizeData } from "~/config/site";
+import { buildPageMeta } from "~/lib/pageMeta";
 
-// Discounted price list, shared with clients by direct link only: not in the
-// menu, sitemap or search results.
-const metadata = {
-  title: "Services & Pricing | Sunscreen Digital",
-  description:
-    "Sunscreen Digital services and pricing: ads management, Google Business Profile, websites, SEO, social media, photo and video, indoor screen advertising and more.",
-  noindex: true,
-  nofollow: true,
-};
+import pricingDataRaw from "~/data/pricing/pricing-10.json";
+
+const pricingData = localizeData(pricingDataRaw);
+const { metadata } = buildPageMeta(pricingData);
+// Discounted price list, shared with clients by direct link only: never in
+// search results (also excluded from the sitemap and sent with an X-Robots-Tag header).
 ---
 
-<PageLayout metadata={metadata}>
-  <PriceSheet
-    title="Services & Pricing"
-    image="/images/pricing-10"
-    pdf="/docs/sunscreen-digital-discounted-price-list.pdf"
-    downloadName="Sunscreen Digital Price List.pdf"
-    alt="Sunscreen Digital services and pricing sheet listing one-time projects and monthly services"
-  />
+<PageLayout metadata={{ ...metadata, noindex: true, nofollow: true }}>
+  <PriceSheet {...pricingData} />
 </PageLayout>
