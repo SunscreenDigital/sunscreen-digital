@@ -1,0 +1,50 @@
+{
+  "testimonials": {
+    "eyebrow": "Client Testimonials",
+    "title": "What Our Clients Say",
+    "description": "In their own words, from the local businesses we've worked with.",
+    "videos": [
+      {
+        "name": "Local Business Owners",
+        "business": "Client Testimonials",
+        "video": "/videos/client-testimonials-reel.mp4",
+        "poster": "/images/client-testimonials-reel-poster.avif"
+      },
+      {
+        "name": "Roofing Company Owner",
+        "business": "",
+        "video": "/videos/roofing-client-testimonial.mp4",
+        "poster": "/images/roofing-client-testimonial-poster.avif"
+      }
+    ],
+    "items": [
+      {
+        "name": "Denise Sparhawk",
+        "business": "",
+        "service": "Website Design",
+        "source": "Google Review",
+        "rating": 5,
+        "highlight": "An exceptional experience from the very first conversation.",
+        "quote": "Working with Brian Tropea, owner of Sunscreen Digital, and his team on my website has been an exceptional experience from the very first conversation. Brian took the time to get to know me, understand my business, and listen to what I wanted to communicate. Throughout the process, he stayed in touch, checked in, and made sure my ideas were heard and reflected in the website.\n\nBrian and Mark have a real talent for turning ideas and content into a website that feels true to the business and the person behind it."
+      },
+      {
+        "name": "Leaf & Bean by Island Jim",
+        "business": "",
+        "service": "Website Design & Social Media",
+        "source": "",
+        "rating": 5,
+        "highlight": "Sunscreen Digital got the word out around town.",
+        "quote": "Brian and his team helped us get our business up and running when we opened. With their 'locals' approach to visual marketing, Sunscreen Digital got the word out around town. Our market found us, as our guests found other local businesses. And when we explained to internet marketing, their team were there to build a site, establish our social media and setup a framework that we could follow. We highly recommend Brian and his sunscreen digital team for your local and internet marketing."
+      },
+      {
+        "name": "Eagle Pest Solutions",
+        "business": "",
+        "service": "Videography",
+        "source": "",
+        "rating": 5,
+        "highlight": "Professional, responsive, and truly great to do business with.",
+        "quote": "We had a great experience working with Brian at Sunscreen Digital. He is professional, responsive, and truly great to do business with. Brian made the process of creating our video ad smooth and effective, helping keep Eagle Pest Solutions top-of-mind in the local market."
+      }
+    ]
+  }
+}

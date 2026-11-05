@@ -1,0 +1,310 @@
+---
+// Client testimonials. Two parts, built to read as one section:
+//   1. A dark proof panel: heading + rating on the left, vertical video
+//      testimonials (staggered, play inline) on the right.
+//   2. Written reviews in an even 3-column row: a short highlight line, then
+//      the full review clamped with a "Read full review" toggle.
+// Without videos, the heading falls back to the template's centered header.
+// Data-only props; content lives in the CMS (Pages → Case Studies Page).
+
+interface VideoTestimonial {
+  name: string;
+  business?: string;
+  video: string;
+  poster?: string;
+}
+
+interface Testimonial {
+  name: string;
+  business?: string;
+  service?: string;
+  source?: string;
+  rating?: number;
+  /** Short line pulled from the quote, shown bold above it. */
+  highlight?: string;
+  quote: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  videos?: VideoTestimonial[];
+  items?: Testimonial[];
+  background?: "white" | "light";
+}
+
+const {
+  eyebrow,
+  title = "What Our Clients Say",
+  description,
+  videos = [],
+  items = [],
+  background = "white",
+} = Astro.props;
+
+const initials = (name: string) =>
+  name
+    .replace(/[^A-Za-z0-9 ]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
+
+const starCount = (r?: number) => Math.max(0, Math.min(5, Math.round(r ?? 5)));
+// The rating line in the panel only claims five stars when every review has them.
+const allFiveStar = items.length > 0 && items.every((t) => starCount(t.rating) === 5);
+
+const STAR = "m12 17.3-6.2 3.7 1.7-7L2 9.2l7.1-.6L12 2l2.8 6.6 7.2.6-5.5 4.8 1.7 7z";
+const QUOTE =
+  "M9.6 6C6.5 7.3 4.5 10 4.5 13.6V18h5.6v-5.4H7.3c.1-2.2 1.3-3.8 3.3-4.7L9.6 6Zm9 0c-3.1 1.3-5.1 4-5.1 7.6V18h5.6v-5.4h-2.8c.1-2.2 1.3-3.8 3.3-4.7L18.6 6Z";
+---
+
+{
+  (videos.length > 0 || items.length > 0) && (
+    <section
+      class={`py-16 md:py-24 fade-in-section ${background === "light" ? "bg-neutral" : "bg-white"}`}
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {videos.length > 0 ? (
+          /* ── Proof panel: heading + videos ───────────────────────────── */
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary-dark shadow-xl">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="pointer-events-none absolute -left-6 -bottom-10 w-72 h-72 text-white/[0.04]"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d={QUOTE} />
+            </svg>
+
+            {/* Videos take the wider share of the panel (5:7 split). */}
+            <div class="relative grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-10 lg:gap-14 px-6 py-10 sm:px-10 md:py-14 lg:px-14 lg:py-14">
+              <div class="max-w-xl">
+                {eyebrow && (
+                  <div class="inline-flex items-center gap-2 mb-5 px-4 py-2 rounded-full bg-white/10 border border-white/20">
+                    <span class="w-2 h-2 rounded-full bg-primary-light" />
+                    <span class="section-eyebrow !text-white">{eyebrow}</span>
+                  </div>
+                )}
+                <h2 class="section-title !text-white mb-5 text-balance">{title}</h2>
+                {description && (
+                  <p class="text-lg leading-relaxed text-white/80">{description}</p>
+                )}
+
+                {allFiveStar && (
+                  <div class="mt-8 flex items-center gap-4 pt-8 border-t border-white/15">
+                    <div class="flex gap-1 text-primary-light" aria-hidden="true">
+                      {Array.from({ length: 5 }).map(() => (
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                          <path d={STAR} />
+                        </svg>
+                      ))}
+                    </div>
+                    <p class="text-sm font-bold text-white leading-snug">
+                      Five-star reviews from
+                      <span class="block font-normal text-white/70">local business owners</span>
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Videos: two columns at every width; even-numbered cards drop
+                  down a step for a staggered rhythm. Overlay hands over to the
+                  native controls on first click (see script). */}
+              <div
+                class={`grid gap-4 sm:gap-6 lg:gap-8 items-start w-full mx-auto ${
+                  videos.length === 1 ? "grid-cols-1 max-w-[340px]" : "grid-cols-2 max-w-[680px]"
+                }`}
+              >
+                {videos.map((v, i) => (
+                  <figure class={i % 2 === 1 ? "mt-10 sm:mt-14" : ""} data-tv>
+                    <div class="relative overflow-hidden rounded-2xl bg-primary-dark aspect-[9/16] ring-1 ring-white/15 shadow-2xl">
+                      <video
+                        class="absolute inset-0 w-full h-full object-cover"
+                        playsinline
+                        preload="none"
+                        poster={v.poster}
+                        aria-label={`Video testimonial: ${v.name}`}
+                      >
+                        <source src={v.video} type="video/mp4" />
+                      </video>
+                      {/* Wrapper carries the positioning: global.css forces
+                          `button { position: relative }` over Tailwind's `absolute`. */}
+                      <div class="absolute inset-0" data-tv-overlay>
+                        <button
+                          type="button"
+                          data-tv-play
+                          aria-label={`Play video testimonial from ${v.name}`}
+                          class="group w-full h-full flex flex-col justify-end text-left cursor-pointer"
+                        >
+                          <span class="absolute inset-0 bg-gradient-to-t from-primary-dark/95 via-primary-dark/20 to-transparent" />
+                          <span class="absolute inset-0 flex items-center justify-center">
+                            <span class="flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-primary-light text-primary-dark shadow-lg ring-8 ring-primary-light/25 transition-transform duration-300 group-hover:scale-110">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-7 sm:h-7 ml-0.5 sm:ml-1" style="transform: none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+                              </svg>
+                            </span>
+                          </span>
+                          <span class="relative block p-3 sm:p-5">
+                            <span class="block text-sm sm:text-base font-bold text-white leading-snug">{v.name}</span>
+                            {v.business && (
+                              <span class="block mt-1 text-xs sm:text-sm text-white/75 leading-snug line-clamp-2">{v.business}</span>
+                            )}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div class="max-w-3xl mx-auto text-center">
+            {eyebrow && (
+              <div class="flex justify-center mb-4">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary-light/30">
+                  <span class="w-2 h-2 rounded-full bg-primary-light" />
+                  <span class="section-eyebrow text-primary">{eyebrow}</span>
+                </div>
+              </div>
+            )}
+            <h2 class="section-title !text-primary mb-6">{title}</h2>
+            {description && <p class="section-description text-primary-dark">{description}</p>}
+          </div>
+        )}
+
+        {/* ── Written reviews ─────────────────────────────────────────────
+            At two columns, an odd last card spans the full row. */}
+        {items.length > 0 && (
+          <div class="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {items.map((t) => {
+              const stars = starCount(t.rating);
+              const meta = [t.business, t.source].filter(Boolean).join(" · ");
+              return (
+                <figure
+                  class="relative flex flex-col rounded-2xl bg-white border-2 border-primary-light/20 border-l-4 border-l-primary-light shadow-sm p-7 md:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary-light md:[&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1"
+                  data-tq
+                >
+                  {/* Rating + service tag */}
+                  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    {stars > 0 && (
+                      <div class="flex gap-1 text-primary-light" role="img" aria-label={`${stars} out of 5 stars`}>
+                        {Array.from({ length: stars }).map(() => (
+                          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d={STAR} />
+                          </svg>
+                        ))}
+                      </div>
+                    )}
+                    {t.service && (
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary/5 border border-primary-light/30 text-[10px] font-bold uppercase tracking-wider text-primary">
+                        {t.service}
+                      </span>
+                    )}
+                  </div>
+
+                  {t.highlight && (
+                    <p class="text-xl font-bold leading-snug text-primary mb-4 text-balance">
+                      “{t.highlight}”
+                    </p>
+                  )}
+
+                  <blockquote class="mb-6">
+                    <p
+                      class="whitespace-pre-line text-[15px] leading-relaxed text-primary-dark/80 line-clamp-6"
+                      data-tq-body
+                    >
+                      {t.quote}
+                    </p>
+                    <button
+                      type="button"
+                      data-tq-toggle
+                      aria-expanded="false"
+                      class="hidden mt-3 text-sm font-bold text-primary underline decoration-primary-light decoration-2 underline-offset-4 hover:text-primary-dark cursor-pointer"
+                    >
+                      Read full review
+                    </button>
+                  </blockquote>
+
+                  <figcaption class="mt-auto flex items-center gap-4 pt-5 border-t border-primary-light/20">
+                    <span
+                      class="flex-shrink-0 flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-br from-primary to-primary-dark text-white text-sm font-bold"
+                      aria-hidden="true"
+                    >
+                      {initials(t.name)}
+                    </span>
+                    <span class="min-w-0">
+                      <span class="block font-bold text-primary leading-snug">{t.name}</span>
+                      {meta && <span class="block text-sm text-primary-dark/70">{meta}</span>}
+                    </span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<script is:inline>
+  // Video testimonials: the overlay starts playback and hands over to the
+  // native controls; only one plays at a time. Written reviews: show the
+  // "Read full review" toggle only where the clamp actually cuts text.
+  // Inline plain JS to match the other section scripts; re-bound after
+  // ClientRouter navigations.
+  (function () {
+    function initTestimonials() {
+      document.querySelectorAll("[data-tv]").forEach(function (card) {
+        if (card.dataset.tvInit === "1") return;
+        card.dataset.tvInit = "1";
+        var video = card.querySelector("video");
+        card.querySelector("[data-tv-play]").addEventListener("click", function () {
+          card.querySelector("[data-tv-overlay]").remove();
+          video.controls = true;
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+        video.addEventListener("play", function () {
+          document.querySelectorAll("[data-tv] video").forEach(function (other) {
+            if (other !== video) other.pause();
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-tq]").forEach(function (card) {
+        if (card.dataset.tqInit === "1") return;
+        card.dataset.tqInit = "1";
+        var body = card.querySelector("[data-tq-body]");
+        var toggle = card.querySelector("[data-tq-toggle]");
+        toggle.addEventListener("click", function () {
+          var open = body.classList.toggle("line-clamp-6") === false;
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.textContent = open ? "Show less" : "Read full review";
+        });
+
+        // Whether the clamp cuts text depends on width, the loaded web font and
+        // when the browser first lays the card out, so re-measure whenever the
+        // body's box changes. Expanded cards keep their toggle.
+        function measure() {
+          if (!body.classList.contains("line-clamp-6")) return;
+          toggle.classList.toggle("hidden", body.scrollHeight <= body.clientHeight + 1);
+        }
+        measure();
+        if (window.ResizeObserver) new ResizeObserver(measure).observe(body);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+      });
+    }
+
+    initTestimonials();
+    if (!window.__testimonialsBound) {
+      window.__testimonialsBound = true;
+      document.addEventListener("astro:page-load", initTestimonials);
+    }
+  })();
+</script>

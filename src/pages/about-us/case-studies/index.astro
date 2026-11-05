@@ -7,8 +7,14 @@
 import PageLayout from "~/layouts/PageLayout.astro";
 import CaseStudiesGrid from "~/components/sections/CaseStudiesGrid.astro";
 import FAQs from "~/components/sections/FAQs.astro";
+import Testimonials from "~/components/sections/Testimonials.astro";
 import { listCaseStudies, getCategories } from "~/lib/case-studies";
 import { faqSchema } from "~/lib/schemas";
+import { localizeData } from "~/config/site";
+import pageDataRaw from "~/data/case-studies.json";
+
+// Client testimonials, video and written (CMS: Pages → Case Studies Page).
+const pageData = localizeData(pageDataRaw);
 
 const basePath = "/about-us/case-studies";
 
@@ -59,10 +65,11 @@ const metadata = {
     description="Real results from real local businesses."
   />
 
+  {pageData.testimonials && <Testimonials {...pageData.testimonials} background="white" />}
 
   <FAQs
     title="Frequently Asked Questions"
     faqs={caseStudyFaqs}
-    background="white"
+    background="light"
   />
 </PageLayout>

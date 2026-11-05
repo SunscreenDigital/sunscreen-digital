@@ -110,6 +110,11 @@ media:
     input: public/docs
     output: /docs
     extensions: [pdf]
+  - name: videos
+    label: Videos
+    input: public/videos
+    output: /videos
+    extensions: [mp4]
 
 settings:
   content:
@@ -944,3 +949,48 @@ content:
             fields:
               - { name: title, label: Meta Title, type: string, required: false }
               - { name: description, label: Meta Description, type: text, required: false }
+
+      # Case Studies page (/about-us/case-studies). The case studies themselves
+      # come from the shared case-studies API; this file holds the testimonials
+      # section below the grid (video testimonials, then written reviews).
+      - name: case-studies-page
+        label: Case Studies Page
+        type: file
+        path: src/data/case-studies.json
+        format: json
+        fields:
+          - name: testimonials
+            label: Testimonials Section
+            type: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, type: string, required: false }
+              - { name: title, label: Heading, type: string, required: false }
+              - { name: description, label: Description, type: text, required: false }
+              - name: videos
+                label: Video Testimonials
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.name}"
+                description: "Vertical (9:16) MP4 testimonials, shown above the written reviews."
+                fields:
+                  - { name: name, label: Name, type: string, required: true }
+                  - { name: business, label: Business, type: string, required: false }
+                  - { name: video, label: Video, type: file, required: true, options: { media: videos } }
+                  - { name: poster, label: Poster Image, type: image, required: false, description: "Still frame shown before the video plays (9:16)." }
+              - name: items
+                label: Written Testimonials
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.name}"
+                fields:
+                  - { name: name, label: Name, type: string, required: true, description: "Person or business name." }
+                  - { name: business, label: Business, type: string, required: false, description: "Shown under the name, e.g. when Name is a person." }
+                  - { name: service, label: Service, type: string, required: false, description: "Tag on the card, e.g. Website Design." }
+                  - { name: source, label: Source, type: string, required: false, description: "e.g. Google Review" }
+                  - { name: rating, label: Star Rating, type: number, required: false, default: 5 }
+                  - { name: highlight, label: Highlight, type: string, required: false, description: "One short line from the quote, shown bold above it." }
+                  - { name: quote, label: Quote, type: text, required: true }
