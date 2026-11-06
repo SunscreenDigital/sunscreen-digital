@@ -1,15 +1,20 @@
 {
-  "label": "Discounted pricing (/pricing-10)",
-  "title": "Services & Pricing",
+  "label": "ShareSpace Palencia member pricing (/pricing-10)",
+  "title": "Member Pricing",
   "subtitle": "One-time projects and monthly services.",
+  "partner": {
+    "name": "ShareSpace Palencia",
+    "url": "https://sharespacepalencia.com/",
+    "notice": "These rates are available exclusively to ShareSpace Palencia members as a membership benefit."
+  },
   "image": "/images/pricing-10.avif",
-  "imageAlt": "Sunscreen Digital services and pricing sheet listing one-time projects and monthly services",
+  "imageAlt": "Sunscreen Digital member pricing sheet for ShareSpace Palencia members, listing one-time projects and monthly services",
   "pdf": "/docs/sunscreen-digital-discounted-price-list.pdf",
-  "downloadName": "Sunscreen Digital Price List.pdf",
+  "downloadName": "Sunscreen Digital - ShareSpace Palencia Member Pricing.pdf",
   "downloadLabel": "Download PDF",
   "openLabel": "Open PDF",
   "metadata": {
-    "title": "Services & Pricing | Sunscreen Digital",
-    "description": "Sunscreen Digital services and pricing: ads management, Google Business Profile, websites, SEO, social media, photo and video, indoor screen advertising and more."
+    "title": "Member Pricing | Sunscreen Digital",
+    "description": "Exclusive Sunscreen Digital rates for ShareSpace Palencia members: websites, SEO, ads management, Google Business Profile, social media, photo and video and more."
   }
 }

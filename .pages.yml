@@ -937,6 +937,14 @@ content:
           - { name: label, label: CMS Label, type: string, required: false, description: "Name in the CMS list only. Not rendered on the site." }
           - { name: title, label: Heading (H1), type: string, required: true }
           - { name: subtitle, label: Subtitle, type: string, required: false }
+          - name: partner
+            label: Member Partner
+            type: object
+            description: "For member-only price lists. Shows an 'Exclusive to <name> members' badge and notice. Leave the name blank to hide both."
+            fields:
+              - { name: name, label: Partner Name, type: string, required: false }
+              - { name: url, label: Partner Website, type: string, required: false }
+              - { name: notice, label: Notice Text, type: text, required: false }
           - { name: image, label: Price Sheet Image, type: image, required: true, description: "The price sheet as an image (export the PDF page as AVIF, WebP or PNG, about 1800px wide)." }
           - { name: imageAlt, label: Image Alt Text, type: string, required: false }
           - { name: pdf, label: Price List PDF, type: file, required: false, options: { media: docs }, description: "Used by the Download PDF and Open PDF buttons. Leave blank to hide the buttons." }
