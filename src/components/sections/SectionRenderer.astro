@@ -28,6 +28,8 @@ import FormSection from "~/components/sections/FormSection.astro";
 import VideoSection from "~/components/sections/VideoSection.astro";
 import ScrollExpandVideo from "~/components/sections/ScrollExpandVideo.astro";
 import PhotoGallery from "~/components/sections/PhotoGallery.astro";
+import VideoShowcase from "~/components/sections/VideoShowcase.astro";
+import TeamSpotlight from "~/components/sections/TeamSpotlight.astro";
 import NetworksSection from "~/components/sections/NetworksSection.astro";
 import LinkPills from "~/components/sections/LinkPills.astro";
 
@@ -233,6 +235,7 @@ const mapLocations = (locs: any[] = []) =>
             gallery={v.gallery}
             imageBadge={v.imageBadge}
             imageObjectPosition={v.imageObjectPosition}
+            accents={v.accents}
             eyebrow={v.badge || v.eyebrow}
             description={v.description}
             ctaText={v.buttonText || v.ctaText}
@@ -344,6 +347,35 @@ const mapLocations = (locs: any[] = []) =>
             description={v.description}
             photos={v.photos}
             background={bg(v.background)}
+          />
+        );
+
+      case "videoShowcase":
+        if (!v.videos || v.videos.length === 0) return null;
+        return (
+          <VideoShowcase
+            eyebrow={v.badge || v.eyebrow}
+            title={v.title}
+            description={v.description}
+            videos={v.videos}
+            background={bg(v.background)}
+          />
+        );
+
+      case "spotlight":
+        if (!v.name || !v.image) return null;
+        return (
+          <TeamSpotlight
+            eyebrow={v.badge || v.eyebrow}
+            name={v.name}
+            role={v.role}
+            description={v.description}
+            image={v.image}
+            imageAlt={v.imageAlt}
+            imagePosition={v.imageObjectPosition}
+            points={withIcons(v.points)}
+            ctaText={v.buttonText || v.ctaText}
+            ctaLink={v.buttonHref || v.ctaLink}
           />
         );
 

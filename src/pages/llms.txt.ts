@@ -44,7 +44,7 @@ ${siteConfig.business.name} is a full-service digital marketing agency based in 
 - Google Business Profile Management: Local search optimization — [/solutions/foundational/google-business-profile](${siteConfig.seo.siteUrl}/solutions/foundational/google-business-profile)
 - Social Media Management: Strategic content and engagement — [/solutions/foundational/social-media-management](${siteConfig.seo.siteUrl}/solutions/foundational/social-media-management)
 - Design Services: Professional graphic design — [/solutions/foundational/design-services](${siteConfig.seo.siteUrl}/solutions/foundational/design-services)
-- Photo & Video Production: Photo and video content for websites and social channels — contact us to get started ([/contact-us](${siteConfig.seo.siteUrl}/contact-us))
+- Photo & Video Production: Professional photo and video content designed around your business and its goals, for your website, social media and digital advertising — [/solutions/foundational/photo-video-production](${siteConfig.seo.siteUrl}/solutions/foundational/photo-video-production)
 
 ### Lead Generation Services
 - Pay-Per-Click Advertising: Google Ads that drive conversions — [/solutions/lead-gen/pay-per-click](${siteConfig.seo.siteUrl}/solutions/lead-gen/pay-per-click)

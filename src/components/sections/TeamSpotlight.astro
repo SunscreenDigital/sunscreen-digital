@@ -1,0 +1,137 @@
+---
+// Team member spotlight: one card with a round portrait, name, role, a short
+// intro and the parts of the job they own. A lighter-weight way to feature a
+// person on a service page than the full two-column bio on About Us.
+// Data-only props (CMS: `spotlight` section block).
+import { Icon } from "astro-icon/components";
+import Button from "../ui/Button.astro";
+import { imgDims, imgSrcSet } from "~/lib/imageSize";
+
+interface Point {
+  icon?: string;
+  title: string;
+  description?: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  name: string;
+  role?: string;
+  description?: string;
+  image: string;
+  imageAlt?: string;
+  /** CSS object-position for the round crop, e.g. "50% 25%". */
+  imagePosition?: string;
+  points?: Point[];
+  ctaText?: string;
+  ctaLink?: string;
+}
+
+const {
+  eyebrow,
+  name,
+  role,
+  description,
+  image,
+  imageAlt,
+  imagePosition = "50% 30%",
+  points = [],
+  ctaText,
+  ctaLink,
+} = Astro.props;
+
+const dims = await imgDims(image);
+const srcset = await imgSrcSet(image);
+---
+
+<section class="py-16 md:py-24 bg-gradient-to-br from-primary via-primary to-primary-dark fade-in-section">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative overflow-clip rounded-3xl border border-white/10 bg-white/[0.04] p-8 sm:p-10 lg:p-14">
+      <!-- Corner accent -->
+      <div
+        class="absolute -top-24 -right-24 w-80 h-80 bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-primary-light)_12%,transparent),transparent_70%)] pointer-events-none"
+      >
+      </div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-10 lg:gap-14 items-center">
+        <!-- Portrait -->
+        <div class="relative mx-auto lg:mx-0 w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64">
+          <div class="absolute -inset-3 rounded-full border-2 border-primary-light/70"></div>
+          <div class="absolute -inset-3 rounded-full shadow-[0_0_40px_color-mix(in_srgb,var(--color-primary-light)_25%,transparent)]"></div>
+          <img
+            src={image}
+            alt={imageAlt || name}
+            srcset={srcset}
+            sizes={srcset ? "(min-width: 1024px) 480px, 360px" : undefined}
+            width={dims?.width}
+            height={dims?.height}
+            class="relative w-full h-full rounded-full object-cover bg-primary-dark shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
+            style={`object-position: ${imagePosition}`}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <!-- Intro -->
+        <div class="text-center lg:text-left space-y-5">
+          {
+            eyebrow && (
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20">
+                <span class="w-2 h-2 rounded-full bg-primary-light" />
+                <span class="section-eyebrow text-white">{eyebrow}</span>
+              </div>
+            )
+          }
+          <h2 class="section-title text-white">{name}</h2>
+          {role && <p class="text-lg font-semibold text-primary-light">{role}</p>}
+          {
+            description && (
+              <div class="section-description text-neutral max-w-2xl mx-auto lg:mx-0" set:html={description} />
+            )
+          }
+          {
+            ctaText && ctaLink && (
+              <div class="pt-2">
+                <Button href={ctaLink} variant="primary" size="lg">
+                  {ctaText}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                </Button>
+              </div>
+            )
+          }
+        </div>
+      </div>
+
+      {
+        points.length > 0 && (
+          <ul class="relative mt-10 lg:mt-12 pt-10 lg:pt-12 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-8">
+            {points.map((p) => (
+              <li class="flex items-start gap-4">
+                {p.icon && (
+                  <span class="shrink-0 grid place-items-center w-12 h-12 rounded-xl bg-primary-light/15 border border-primary-light/30 text-primary-light">
+                    <Icon name={p.icon} class="w-6 h-6" />
+                  </span>
+                )}
+                <div>
+                  <h3 class="text-lg font-bold text-white leading-snug">{p.title}</h3>
+                  {p.description && <p class="mt-1 text-neutral/90 leading-relaxed">{p.description}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</section>

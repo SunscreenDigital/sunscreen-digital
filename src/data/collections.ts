@@ -7,6 +7,7 @@ import designServicesData from "~/data/pages/design-services.json";
 import googleBusinessProfileData from "~/data/pages/google-business-profile.json";
 import socialMediaManagementData from "~/data/pages/social-media-management.json";
 import websiteDesignData from "~/data/pages/website-design.json";
+import photoVideoProductionData from "~/data/pages/photo-video-production.json";
 import payPerClickData from "~/data/pages/pay-per-click.json";
 import socialMediaAdvertisingData from "~/data/pages/social-media-advertising.json";
 import connectedTvData from "~/data/pages/connected-tv.json";
@@ -28,6 +29,7 @@ export function getSolutionsData() {
     toEntry("foundational/google-business-profile", googleBusinessProfileData),
     toEntry("foundational/social-media-management", socialMediaManagementData),
     toEntry("foundational/website-design", websiteDesignData),
+    toEntry("foundational/photo-video-production", photoVideoProductionData),
     toEntry("lead-gen/pay-per-click", payPerClickData),
     toEntry("lead-gen/social-media-advertising", socialMediaAdvertisingData),
     toEntry("branding-awareness/connected-tv", connectedTvData),

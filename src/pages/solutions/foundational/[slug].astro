@@ -4,6 +4,7 @@ import SectionRenderer from "~/components/sections/SectionRenderer.astro";
 
 import designServicesData from "~/data/pages/design-services.json";
 import googleBusinessProfileData from "~/data/pages/google-business-profile.json";
+import photoVideoProductionData from "~/data/pages/photo-video-production.json";
 import socialMediaManagementData from "~/data/pages/social-media-management.json";
 import websiteDesignData from "~/data/pages/website-design.json";
 import { localizeData } from "~/config/site";
@@ -12,6 +13,7 @@ import { buildPageMeta } from "~/lib/pageMeta";
 const dataMap: Record<string, any> = localizeData({
   "design-services": designServicesData,
   "google-business-profile": googleBusinessProfileData,
+  "photo-video-production": photoVideoProductionData,
   "social-media-management": socialMediaManagementData,
   "website-design": websiteDesignData,
 });
@@ -19,6 +21,7 @@ const dataMap: Record<string, any> = localizeData({
 const SERVICE_TYPE: Record<string, string> = {
   "design-services": "Graphic Design",
   "google-business-profile": "Local SEO",
+  "photo-video-production": "Photo and Video Production",
   "social-media-management": "Social Media Marketing",
   "website-design": "Web Design and Development",
 };
@@ -27,6 +30,7 @@ export function getStaticPaths() {
   return [
     { params: { slug: "design-services" } },
     { params: { slug: "google-business-profile" } },
+    { params: { slug: "photo-video-production" } },
     { params: { slug: "social-media-management" } },
     { params: { slug: "website-design" } },
   ];

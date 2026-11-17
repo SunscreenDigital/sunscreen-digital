@@ -73,6 +73,12 @@
               "description": "Professional design services to elevate your brand identity.",
               "href": "/solutions/foundational/design-services",
               "icon": "tabler:tools"
+            },
+            {
+              "title": "Photo & Video Production",
+              "description": "Professional photos and videos for your website, social media and ads.",
+              "href": "/solutions/foundational/photo-video-production",
+              "icon": "tabler:camera"
             }
           ]
         },

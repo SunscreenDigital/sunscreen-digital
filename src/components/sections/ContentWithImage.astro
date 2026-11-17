@@ -18,6 +18,9 @@ interface Props {
   gallery?: { image: string; alt?: string; position?: string; label?: string }[];
   imageObjectPosition?: string;
   imageBadge?: { title: string; subtitle?: string };
+  /** Decorative extras: a soft gold glow, a dot grid and a gold corner frame
+   *  around the image. */
+  accents?: boolean;
 }
 
 const {
@@ -34,6 +37,7 @@ const {
   gallery = [],
   imageObjectPosition,
   imageBadge,
+  accents = false,
 } = Astro.props;
 
 const dims = await imgDims(image);
@@ -65,8 +69,23 @@ const descriptionColorClasses = {
 };
 ---
 
-<section class={`py-16 md:py-24 ${bgClasses[background]} relative overflow-hidden fade-in-section`}>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class={`py-16 md:py-24 ${bgClasses[background]} relative overflow-clip fade-in-section`}>
+  {
+    accents && (
+      <>
+        <div
+          class={`absolute -top-32 ${imagePosition === "left" ? "-left-32" : "-right-32"} w-[32rem] h-[32rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-primary-light)_14%,transparent),transparent_65%)] pointer-events-none`}
+        />
+        <div
+          class={`absolute -bottom-40 ${imagePosition === "left" ? "-left-40" : "-right-40"} w-[28rem] h-[28rem] rounded-full border border-white/10 pointer-events-none`}
+        />
+        <div
+          class={`absolute -bottom-24 ${imagePosition === "left" ? "-left-24" : "-right-24"} w-72 h-72 rounded-full border border-primary-light/20 pointer-events-none`}
+        />
+      </>
+    )
+  }
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div
       class={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 ${imageFit === "match" ? "items-stretch" : "items-start"}`}
     >
@@ -110,11 +129,7 @@ const descriptionColorClasses = {
               <div class="pt-4">
                 <Button
                   href={ctaLink}
-                  variant={
-                    background === "white" || background === "light" || background === "gray"
-                      ? "primary"
-                      : "secondary"
-                  }
+                  variant="primary"
                   size="lg"
                 >
                   {ctaText}
@@ -140,6 +155,20 @@ const descriptionColorClasses = {
       <!-- Image Column -->
       <div class={`${imagePosition === "left" ? "lg:order-1" : "lg:order-2"} image-sticky-wrapper ${imageFit === "match" ? "image-match" : ""}`}>
         <div class={`relative group ${imageFit === "match" ? "lg:h-full" : ""}`}>
+          {
+            accents && (
+              <>
+                {/* Dot grid peeking out from behind the image */}
+                <div
+                  class={`absolute -top-8 ${imagePosition === "left" ? "-left-8" : "-right-8"} w-40 h-40 opacity-90 pointer-events-none bg-[radial-gradient(var(--color-primary-light)_2px,transparent_2px)] [background-size:16px_16px]`}
+                />
+                {/* Gold corner frame */}
+                <div
+                  class={`absolute -bottom-5 ${imagePosition === "left" ? "-right-5 border-r-4 rounded-br-3xl" : "-left-5 border-l-4 rounded-bl-3xl"} w-24 h-24 border-b-4 border-primary-light pointer-events-none`}
+                />
+              </>
+            )
+          }
           <!-- Background shape -->
           <div
             class={`absolute inset-0 rounded-3xl transform rotate-3 transition-transform duration-500 group-hover:rotate-6 ${background === "white" || background === "light" || background === "gray" ? "bg-gradient-to-br from-primary-light/60 to-secondary/30" : "bg-white/20"}`}
@@ -191,7 +220,7 @@ const descriptionColorClasses = {
     }
     .image-sticky-wrapper {
       position: sticky;
-      top: 6rem;
+      top: 8.5rem;
       align-self: start;
     }
   }

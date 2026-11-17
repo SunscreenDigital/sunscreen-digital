@@ -21,7 +21,7 @@ const defaults = {
     fullAddress: "701 Market St Ste 111 Office E, St. Augustine, Florida 32095",
   },
   contact: {
-    email: "info@sunscreendigital.com",
+    email: "contact@sunscreendigital.com",
     phone: "9043737234",
     phoneFormatted: "(904) 373-7234",
   },

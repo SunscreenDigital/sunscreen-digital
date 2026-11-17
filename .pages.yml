@@ -35,7 +35,7 @@
 # --------------------------------------------------------------------------------
 # The block names are the exact `discriminant` strings that appear in the JSON
 # (hero, heroHome, content, features, featuresWithButton, valueCards, cta, faq,
-# locations, network, contact) — lowercase, as stored. SectionRenderer maps
+# locations, network, videoShowcase, contact) — lowercase, as stored. SectionRenderer maps
 # several of them onto shared/renamed components (e.g. `content` → ContentWithImage
 # / ContentWithKeypoints / BoostVisibility depending on `variant`; `cta` → CTALight
 # or CallToAction; `featuresWithButton` → ServicesGrid), and also accepts legacy
@@ -160,6 +160,15 @@ components:
         - dollar
         - circledot
         - refresh
+        - camera
+        - camera-plus
+        - video
+        - movie
+        - device-mobile
+        - user-circle
+        - message-circle
+        - script
+        - clipboard-list
 
 content:
   # ===========================================================================
@@ -539,6 +548,7 @@ content:
                         required: false
                         options:
                           values: [white, gray, primary-dark]
+                      - { name: accents, label: Decorative Accents, type: boolean, required: false, description: "Adds a soft gold glow, a dot grid and a gold corner frame around the image (two-column only)." }
                       - { name: buttonText, label: Button Text, type: string, required: false }
                       - { name: buttonHref, label: Button Link, type: string, required: false }
                       - name: features
@@ -572,6 +582,14 @@ content:
                         options:
                           values: [default]
                       - { name: columns, label: Columns, type: number, required: false, description: "Grid columns, e.g. 3 or 4." }
+                      - name: background
+                        label: Background
+                        type: select
+                        required: false
+                        options:
+                          values: [white, light, primary]
+                      - { name: buttonText, label: Button Text, type: string, required: false }
+                      - { name: buttonHref, label: Button Link, type: string, required: false }
                       - name: features
                         label: Features
                         type: object
@@ -782,6 +800,72 @@ content:
                             fields:
                               - { name: name, label: Name, type: string, required: false }
                               - { name: logo, label: Logo, type: image, required: false }
+                      - { name: order, label: Order, type: number, required: false }
+              # -------------------------------------------------------------
+              # spotlight — TeamSpotlight.astro (one team member: round
+              # portrait, role, short intro and the parts of the job they own)
+              # -------------------------------------------------------------
+              - name: spotlight
+                label: "Team Spotlight"
+                fields:
+                  - name: value
+                    label: " "
+                    type: object
+                    fields:
+                      - { name: badge, label: Eyebrow / Badge, type: string, required: false }
+                      - { name: name, label: Name, type: string, required: true }
+                      - { name: role, label: Role, type: string, required: false }
+                      - { name: description, label: Description, type: rich-text, required: false }
+                      - { name: image, label: Portrait, type: image, required: true }
+                      - { name: imageAlt, label: Portrait Alt Text, type: string, required: false }
+                      - { name: imageObjectPosition, label: Portrait Crop Position, type: string, required: false, description: "Where the round crop centers, e.g. 50% 30%." }
+                      - name: points
+                        label: Responsibilities
+                        type: object
+                        list:
+                          collapsible:
+                            collapsed: true
+                            summary: "{index}. {fields.title}"
+                        fields:
+                          - { name: icon, component: icon-select, required: false }
+                          - { name: title, label: Title, type: string, required: true }
+                          - { name: description, label: Description, type: string, required: false }
+                      - { name: buttonText, label: Button Text, type: string, required: false }
+                      - { name: buttonHref, label: Button Link, type: string, required: false }
+                      - { name: order, label: Order, type: number, required: false }
+              # -------------------------------------------------------------
+              # videoShowcase — VideoShowcase.astro (vertical client videos
+              # that play inline; three across on desktop, a swipe row on phones)
+              # -------------------------------------------------------------
+              - name: videoShowcase
+                label: "Video Showcase"
+                fields:
+                  - name: value
+                    label: " "
+                    type: object
+                    fields:
+                      - { name: badge, label: Eyebrow / Badge, type: string, required: false }
+                      - { name: title, label: Title, type: string, required: false }
+                      - { name: description, label: Description, type: rich-text, required: false }
+                      - name: background
+                        label: Background
+                        type: select
+                        required: false
+                        options:
+                          values: [white, light]
+                      - name: videos
+                        label: Videos
+                        type: object
+                        list:
+                          collapsible:
+                            collapsed: true
+                            summary: "{index}. {fields.client}"
+                        fields:
+                          - { name: client, label: Client Name, type: string, required: true }
+                          - { name: industry, label: Industry, type: string, required: false, description: "Shown under the client name, e.g. Commercial Roofing." }
+                          - { name: type, label: Video Type, type: string, required: false, description: "Shown as a tag, e.g. Promo Video." }
+                          - { name: video, label: "Video (vertical 9:16 MP4)", type: file, required: true, options: { media: videos } }
+                          - { name: poster, label: Poster Image, type: image, required: false, description: "Still shown before the video plays. Vertical 9:16." }
                       - { name: order, label: Order, type: number, required: false }
               # -------------------------------------------------------------
               # contact — FormSection.astro (contact form + contact details)

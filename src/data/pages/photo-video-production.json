@@ -1,0 +1,157 @@
+{
+  "navOrder": 10.5,
+  "navLabel": "Photo & Video Production",
+  "title": "Photo & Video Production",
+  "description": "Professional photo and video production for businesses in the {city} area, designed around your business and its goals.",
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "badge": "Foundational",
+        "title": "Photo & Video Production in {city}",
+        "subtitle": "Professional photo and video content for businesses in the {city} area, designed around your business and its goals.",
+        "buttonText": "Get In Touch",
+        "buttonHref": "/contact-us",
+        "image": "/images/photo-video-production-on-set.avif",
+        "imageAlt": "Sunscreen Digital filming a client video in an office with a camera and teleprompter"
+      }
+    },
+    {
+      "discriminant": "content",
+      "value": {
+        "variant": "two-column",
+        "title": "Professional Content That Brings Your Brand to Life",
+        "description": "The way your business looks online matters. High-quality photography and video help showcase your work, communicate what makes your business unique, and give potential customers a better sense of who you are and what you offer.<br><br>At Sunscreen Digital, we create professional photo and video content designed around your business and its goals. From capturing the details of your work to producing polished videos that highlight your services, we combine professional equipment, creative direction, and thoughtful editing to deliver content that represents your brand.<br><br>Your content is more than just something to post. It’s an important part of how customers discover your business, get to know your brand, and decide who they want to work with. We create versatile visual assets that can be used across your website, social media, and digital advertising to keep your brand looking consistent and professional.",
+        "image": "/images/photo-video-production-teleprompter.avif",
+        "imageAlt": "Sunscreen Digital setting up a teleprompter for a client video shoot",
+        "imagePosition": "left",
+        "background": "primary-dark",
+        "badge": "Photo & Video",
+        "accents": true
+      }
+    },
+    {
+      "discriminant": "videoShowcase",
+      "value": {
+        "badge": "Our Work",
+        "title": "Recent Client Videos",
+        "description": "Tap any video to watch.",
+        "background": "light",
+        "videos": [
+          {
+            "client": "3G's Auto Detailing Center",
+            "video": "/videos/client-3gs-auto-detailing.mp4",
+            "poster": "/images/client-3gs-auto-detailing-poster.avif"
+          },
+          {
+            "client": "Door Master Clinic of Florida",
+            "video": "/videos/client-door-master-clinic.mp4",
+            "poster": "/images/client-door-master-clinic-poster.avif"
+          },
+          {
+            "client": "SPC Roofers",
+            "video": "/videos/client-spc-roofers.mp4",
+            "poster": "/images/client-spc-roofers-poster.avif"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "spotlight",
+      "value": {
+        "badge": "Behind the Camera",
+        "name": "Meet Noah Campbell",
+        "role": "Co-Owner and Digital Advertising Strategist",
+        "description": "Noah is on set for our client shoots, setting up the camera and teleprompter.",
+        "image": "/images/about-noah-campbell.avif",
+        "imageAlt": "Noah Campbell, Co-Owner of Sunscreen Digital",
+        "imageObjectPosition": "50% 25%",
+        "buttonText": "Meet the Team",
+        "buttonHref": "/about-us"
+      }
+    },
+    {
+      "discriminant": "linkPills",
+      "value": {
+        "title": "Related Services",
+        "icon": "tabler:link",
+        "links": [
+          {
+            "icon": "share",
+            "title": "Social Media Management",
+            "href": "/solutions/foundational/social-media-management"
+          },
+          {
+            "icon": "palette",
+            "title": "Website Design",
+            "href": "/solutions/foundational/website-design"
+          },
+          {
+            "icon": "tools",
+            "title": "Design Services",
+            "href": "/solutions/foundational/design-services"
+          },
+          {
+            "icon": "google",
+            "title": "Google Business Profile",
+            "href": "/solutions/foundational/google-business-profile"
+          }
+        ],
+        "description": "More foundational services from {business}.",
+        "collapseLabel": "Browse all services",
+        "groups": [
+          {
+            "title": "Lead Generation",
+            "links": [
+              {
+                "icon": "target",
+                "title": "Pay-Per-Click (PPC)",
+                "href": "/solutions/lead-gen/pay-per-click"
+              },
+              {
+                "icon": "share2",
+                "title": "Social Media Ads",
+                "href": "/solutions/lead-gen/social-media-advertising"
+              }
+            ]
+          },
+          {
+            "title": "Branding & Awareness",
+            "links": [
+              {
+                "icon": "tv",
+                "title": "Connected TV (OTT Ads)",
+                "href": "/solutions/branding-awareness/connected-tv"
+              },
+              {
+                "icon": "target",
+                "title": "Display & Geofencing",
+                "href": "/solutions/branding-awareness/display-geofencing"
+              },
+              {
+                "icon": "music",
+                "title": "Streaming Audio",
+                "href": "/solutions/branding-awareness/streaming-audio"
+              }
+            ]
+          },
+          {
+            "title": "Indoor Billboards",
+            "links": [
+              {
+                "icon": "tv",
+                "title": "Indoor Billboard Advertising",
+                "href": "/indoor-billboards/screen-advertising"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "title": "Photo & Video Production in {city} | Local Content Team",
+    "description": "Professional photo and video production for {city} businesses: social videos, video ads, testimonials and business photography, planned, filmed and edited locally.",
+    "keywords": "video production {city}, photography {city}, {city} videographer, business photography {city}, social media video {city}, promotional video {city}, commercial video production {city}, testimonial videos {city}"
+  }
+}
