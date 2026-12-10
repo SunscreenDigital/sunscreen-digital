@@ -37,7 +37,7 @@ const hydratedLinks = footerConfig.columns.map((col: any) => {
         { text: siteConfig.contact.phoneFormatted, href: `tel:${siteConfig.contact.phoneE164}` },
         { text: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
         {
-          text: siteConfig.location.displayFullAddress,
+          text: `${siteConfig.location.city}, ${siteConfig.location.state}`,
           href:
             siteConfig.location.mapUrl ||
             `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.location.fullAddress)}`,

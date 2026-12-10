@@ -26,7 +26,7 @@
           "phoneFormatted": "{phoneFormatted}",
           "phone": "{phone}",
           "email": "{email}",
-          "location": "701 Market St Ste 111, St. Augustine, Florida 32095"
+          "location": "St. Augustine, FL"
         },
         "formFields": [
           {
@@ -80,7 +80,7 @@
           {
             "icon": "map-pin",
             "title": "Our Office",
-            "description": "{address}"
+            "description": "{city}, {state}"
           },
           {
             "icon": "clock",
