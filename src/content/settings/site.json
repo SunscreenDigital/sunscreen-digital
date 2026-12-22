@@ -86,7 +86,7 @@
       },
       {
         "name": "La Amapola Cafe",
-        "address": "4010 US-1 #103, Saint Augustine, FL 32086"
+        "address": "135 King St, St. Augustine, FL 32084"
       },
       {
         "name": "Donovan's Irish Pub",
@@ -113,20 +113,8 @@
         "address": "84 Theatre Dr #600, St. Augustine, FL 32086"
       },
       {
-        "name": "Palencia Nail & Spa",
-        "address": "159 Palencia Village Dr #105, Saint Augustine, FL 32095"
-      },
-      {
-        "name": "The Nail Bar & Beautique",
-        "address": "340 Cbl Dr Suite 104, Saint Augustine, FL 32086"
-      },
-      {
         "name": "Good Karma Coffee Cafe",
         "address": "650 Market St, Saint Augustine, FL 32095"
-      },
-      {
-        "name": "Mochiatsu",
-        "address": "1000-05 S Ponce De Leon Blvd, Saint Augustine, FL 32084"
       },
       {
         "name": "Code Ninjas World Golf Village",
@@ -185,10 +173,6 @@
         "address": "113 Anastasia Blvd, Saint Augustine, FL 32080"
       },
       {
-        "name": "Smooth Movers Florida",
-        "address": "5215 U.S. Rte 1, Saint Augustine, FL 32086"
-      },
-      {
         "name": "Tibbs Tees",
         "address": "1635 Old Moultrie Rd, St. Augustine, FL 32084"
       },
@@ -201,20 +185,12 @@
         "address": "3670 US-1, Saint Augustine, FL 32086"
       },
       {
-        "name": "Fresh Market Island",
-        "address": "1830 A1A S, Saint Augustine, FL 32080"
-      },
-      {
         "name": "St. Augustine Paddle Sports",
         "address": "233 FL-16 Ste A, Saint Augustine, FL 32084"
       },
       {
         "name": "Big Bear Armory",
         "address": "KK's Plaza, Saint Augustine, FL 32084"
-      },
-      {
-        "name": "904 Nutrition",
-        "address": "1972 US-1, Saint Augustine, FL 32086"
       },
       {
         "name": "Della Torre's Italian Deli",
@@ -230,11 +206,19 @@
       },
       {
         "name": "Wayfinder Tattoo",
-        "address": "525 FL-16 #129, St. Augustine, FL 32084"
+        "address": "314 S Ponce De Leon Blvd Unit C, St. Augustine, FL 32084"
       },
       {
         "name": "Black Forge Tattoo",
         "address": "900c Anastasia Blvd, Saint Augustine, FL 32084"
+      },
+      {
+        "name": "Better Bodies Gym",
+        "address": "1947 A1A S, St. Augustine, FL 32080"
+      },
+      {
+        "name": "Anastasia Island's Arcade Museum",
+        "address": "311 Anastasia Blvd, St. Augustine, FL 32080"
       }
     ]
   },
